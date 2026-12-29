@@ -2,13 +2,26 @@
 
 `provider-bytebase` is a [Crossplane](https://crossplane.io/) provider for
 [Bytebase](https://www.bytebase.com/). It is generated with
-[Upjet](https://github.com/crossplane/upjet) from version 3.26.0 of the
-[Bytebase Terraform provider](https://registry.terraform.io/providers/bytebase/bytebase/latest/docs).
+[Upjet](https://github.com/crossplane/upjet) from
+[Bytebase Terraform provider 3.26.0](https://registry.terraform.io/providers/bytebase/bytebase/latest/docs).
+
+## Versions
+
+This provider has its own version numbers:
+
+| provider-bytebase | Terraform provider | Tested with Bytebase |
+|---|---|---|
+| v0.1.x | 3.26.0 | 3.26.0 |
+
+A new Terraform provider version increases the minor version, and fixes of this
+provider increase the patch version. Breaking changes increase the minor version
+before v1.0.0 and the major version afterwards.
 
 ## Getting started
 
-Install the provider. `examples/install.yaml` refers to a released package, so
-adjust the version to an existing release:
+Install the provider. Released packages are at
+`ghcr.io/saschajohn/provider-bytebase`. Set the version in
+`examples/install.yaml` to the latest release:
 
 ```console
 kubectl apply -f examples/install.yaml
@@ -115,11 +128,11 @@ Resource configuration is in `config/<group>` and applies to both scopes.
 
 ### Updating the Terraform provider
 
-Renovate opens a pull request that changes `TERRAFORM_PROVIDER_VERSION` in the
-`Makefile` for each release. Complete it, or do the whole update, as follows:
+Renovate opens a pull request that changes the version numbers for each release. Complete it, or do the whole update, as follows:
 
-1. Set `TERRAFORM_PROVIDER_VERSION` in the `Makefile` and the version at the top
-   of this file.
+1. Set `TERRAFORM_PROVIDER_VERSION` in the `Makefile`, and the version in
+   `package/crossplane.yaml` and at the top of this file. Renovate does this too.
+   Add a row to the version table.
 2. Update the Go module to the same release. Its path has no major version
    suffix, so use the commit of the release tag:
    `go get github.com/bytebase/terraform-provider-bytebase@<commit> && go mod tidy`.
@@ -130,6 +143,14 @@ Renovate opens a pull request that changes `TERRAFORM_PROVIDER_VERSION` in the
    lists the resources whose Terraform state version changed.
 5. Run `make lint test build` and test against a Bytebase server of that version.
 
+### Releasing
+
+Run the **Release** workflow on `main` with the new version, for example
+`gh workflow run release.yml -f version=v0.1.0`. It requires a successful CI run
+of the same commit. It builds the package for amd64 and arm64, pushes it to the
+GitHub container registry of the repository owner, and then creates the tag and
+the GitHub release.
+
 ## Report a bug
 
-Open an [issue](https://github.com/crossplane-contrib/provider-bytebase/issues).
+Open an [issue](https://github.com/saschajohn/provider-bytebase/issues).

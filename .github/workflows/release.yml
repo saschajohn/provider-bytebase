@@ -1,0 +1,120 @@
+name: Release
+
+# Builds the provider from main, pushes the package to the GitHub container
+# registry of the repository owner, and creates the tag and GitHub release.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. v0.1.0)'
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  DOCKER_BUILDX_VERSION: 'v0.39.1'
+
+jobs:
+  release:
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+      contents: write
+      packages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check the version, branch and CI result
+        run: |
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::$VERSION is not a version like v0.1.0"; exit 1
+          fi
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Releases are created from main, not $GITHUB_REF"; exit 1
+          fi
+          if [[ -n "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$VERSION" --jq ".[] | select(.ref == \"refs/tags/$VERSION\") | .ref")" ]]; then
+            echo "::error::Tag $VERSION already exists"; exit 1
+          fi
+          ci="$(gh run list -R "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$GITHUB_SHA" --json conclusion --jq '.[0].conclusion')"
+          if [[ "$ci" != success ]]; then
+            echo "::error::CI has not succeeded for $GITHUB_SHA (result: ${ci:-none})"; exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - name: Find the Terraform provider version
+        id: terraform
+        run: |
+          v="$(sed -nE 's/^export TERRAFORM_PROVIDER_VERSION \?= (.+)$/\1/p' Makefile)"
+          for f in README.md package/crossplane.yaml; do
+            if [[ -z "$v" ]] || ! grep -qF "Bytebase Terraform provider $v" "$f"; then
+              echo "::error file=$f::$f does not mention Bytebase Terraform provider $v, the version in the Makefile"; exit 1
+            fi
+          done
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Setup QEMU
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
+        with:
+          platforms: all
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+        with:
+          version: ${{ env.DOCKER_BUILDX_VERSION }}
+          install: true
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Login to the GitHub container registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Find the registry
+        id: registry
+        # Registry names have to be in lower case.
+        run: echo "org=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
+      - name: Vendor Dependencies
+        run: make vendor vendor.check
+
+      - name: Build Artifacts
+        run: make -j2 build.all VERSION="$VERSION" BRANCH_NAME=main XPKG_REG_ORGS="$ORG" XPKG_REG_ORGS_NO_PROMOTE="$ORG"
+        env:
+          ORG: ${{ steps.registry.outputs.org }}
+          # Load the images built by docker buildx, so that they can be packaged.
+          BUILD_ARGS: "--load"
+
+      - name: Publish the package
+        run: make publish VERSION="$VERSION" BRANCH_NAME=main XPKG_REG_ORGS="$ORG" XPKG_REG_ORGS_NO_PROMOTE="$ORG"
+        env:
+          ORG: ${{ steps.registry.outputs.org }}
+
+      - name: Create the tag and GitHub release
+        run: |
+          args=(--target "$GITHUB_SHA" --title "$VERSION" --generate-notes)
+          if [[ "$VERSION" == *-* ]]; then args+=(--prerelease); fi
+          {
+            echo "Built from Bytebase Terraform provider $TF_VERSION."
+            echo
+            echo "Package: $ORG/provider-bytebase:$VERSION"
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$VERSION" "${args[@]}" --notes-file "$RUNNER_TEMP/notes.md"
+        env:
+          ORG: ${{ steps.registry.outputs.org }}
+          TF_VERSION: ${{ steps.terraform.outputs.version }}

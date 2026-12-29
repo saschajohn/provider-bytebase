@@ -110,6 +110,16 @@
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "bytebase/terraform-provider-bytebase",
       "extractVersionTemplate": "^v(?<version>.*)$"
+    },
+    {
+      // The documented version has to be the one in the Makefile.
+      "customType": "regex",
+      "description": "Bump Bytebase Terraform provider version in the documentation",
+      "managerFilePatterns": ["/^README\\.md$/", "/^package\\/crossplane\\.yaml$/"],
+      "matchStrings": ["Bytebase Terraform provider (?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "bytebase/terraform-provider-bytebase",
+      "extractVersionTemplate": "^v(?<version>.*)$"
     }
   ],
   // PackageRules disabled below should be enabled in case of vulnerabilities
@@ -211,7 +221,7 @@
       "groupSlug": "crossplane-in-ci"
     },
     {
-      // Renovate only changes the Makefile, the rest has to be done by hand.
+      // Renovate only changes the version numbers, the rest has to be done by hand.
       "matchDepNames": ["bytebase/terraform-provider-bytebase"],
       "prBodyNotes": [
         "Before merging, update `github.com/bytebase/terraform-provider-bytebase` in `go.mod` to the commit of the same release, run `make generate` and commit the result. See the Developing section of the README."

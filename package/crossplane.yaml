@@ -3,15 +3,16 @@ kind: Provider
 metadata:
   name: provider-bytebase
   annotations:
-    meta.crossplane.io/maintainer: Crossplane Contributors
-    meta.crossplane.io/source: github.com/crossplane-contrib/provider-bytebase
+    meta.crossplane.io/maintainer: Sascha Hesse (github.com/saschajohn)
+    meta.crossplane.io/source: github.com/saschajohn/provider-bytebase
     meta.crossplane.io/license: Apache-2.0
     meta.crossplane.io/description: |
       A Crossplane provider for Bytebase, the database DevSecOps platform.
+      Built from Bytebase Terraform provider 3.26.0.
     meta.crossplane.io/readme: |
       `provider-bytebase` manages Bytebase projects, environments, instances,
       databases, users, IAM policies and settings with Crossplane. It is
-      generated from the Bytebase Terraform provider with Upjet.
+      generated with Upjet from Bytebase Terraform provider 3.26.0.
 spec:
   capabilities:
     - SafeStart
