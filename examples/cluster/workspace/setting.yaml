@@ -1,0 +1,13 @@
+apiVersion: workspace.bytebase.crossplane.io/v1alpha1
+kind: Setting
+metadata:
+  name: workspace-profile
+spec:
+  # Deleting the setting would reset it, which needs an Enterprise licence.
+  managementPolicies: [Observe, Create, Update, LateInitialize]
+  forProvider:
+    name: settings/WORKSPACE_PROFILE
+    workspaceProfile:
+      externalUrl: https://bytebase.example.com
+  providerConfigRef:
+    name: default

@@ -1,0 +1,17 @@
+apiVersion: iam.bytebase.m.crossplane.io/v1alpha1
+kind: IAMPolicy
+metadata:
+  name: example-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    # The policy is authoritative: it replaces all bindings of the project.
+    parent: projects/example-ns
+    bindings:
+      owners:
+        role: roles/projectOwner
+        members:
+          - user:example-ns@example.com
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

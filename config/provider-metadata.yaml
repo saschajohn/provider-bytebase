@@ -1,0 +1,668 @@
+name: bytebase/bytebase
+resources:
+    bytebase_database Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The database resource.
+        name: bytebase_database Resource - terraform-provider-bytebase
+        title: bytebase_database Resource - terraform-provider-bytebase
+        argumentDocs:
+            access_key_id: (String)
+            activation: (Boolean)
+            additional_addresses: (List of Object) (see below for nested schema)
+            app_role: (List of Object) (see below for nested schema)
+            authentication_database: (String)
+            authentication_private_key: (String)
+            authentication_private_key_passphrase: (String)
+            authentication_type: (String)
+            aws_credential: (List of Object) (see below for nested schema)
+            aws_secrets_manager: (List of Object) (see below for nested schema)
+            azure_credential: (List of Object) (see below for nested schema)
+            backup_available: (Boolean) Whether the database is available for DML prior backup.
+            catalog: '(Block List, Max: 1) The databases catalog. Terraform owns this block: remove the catalog block to clear the catalog stored in Bytebase. (see below for nested schema)'
+            classification: (String) The classification id
+            client_id: (String)
+            client_secret: (String)
+            cloud_sql_ip_type: (String)
+            cluster: (String)
+            columns: (Block Set) (see below for nested schema)
+            content: (String)
+            data_sources: (Set of Object) (see below for nested schema)
+            database: (String)
+            direct_connection: (Boolean)
+            effective_environment: (String) The effective environment based on environment tag above and environment tag on the instance.
+            engine: (String)
+            engine_name: (String)
+            engine_version: (String)
+            environment: (String) The database environment, will follow the instance environment by default
+            external_id: (String)
+            external_secret: (List of Object) (see below for nested schema)
+            extra_connection_parameters: (Map of String)
+            gcp_credential: (List of Object) (see below for nested schema)
+            gcp_secret_manager: (List of Object) (see below for nested schema)
+            host: (String)
+            id: (String) The ID of this resource.
+            instance: (String)
+            instance_id: (String)
+            instance_resource: (List of Object) The instance resource. (see below for nested schema)
+            kdc_host: (String)
+            kdc_port: (String)
+            kdc_transport_protocol: (String)
+            kerberos: (List of Object) (see below for nested schema)
+            keytab: (String)
+            labels: (Map of String) The deployment and policy control labels.
+            master_name: (String)
+            master_password: (String)
+            master_username: (String)
+            name: (String) The database full name in instances/{instance}/databases/{database} format
+            object_schema_json: (String) JSON-encoded ObjectSchema for document-oriented databases (e.g. OpenSearch, Elasticsearch). Mutually exclusive with columns on the same table. The JSON must match the v1.ObjectSchema proto shape; see the Bytebase API docs.
+            password: (String)
+            password_key_name: (String)
+            port: (String)
+            primary: (String)
+            project: (String) The project full name for the database in projects/{project} format.
+            project_id: (String)
+            realm: (String)
+            redis_type: (String)
+            region: (String)
+            release: (String) The release that was last applied to this database.
+            replica_set: (String)
+            role_arn: (String)
+            role_id: (String)
+            sasl_config: (List of Object) (see below for nested schema)
+            schemas: '(Block Set, Min: 1) (see below for nested schema)'
+            secret: (String)
+            secret_access_key: (String)
+            secret_name: (String)
+            secret_type: (String)
+            semantic_type: (String) The semantic type id
+            service_name: (String)
+            session_token: (String)
+            sid: (String)
+            skip_vault_tls_verification: (Boolean)
+            srv: (Boolean)
+            ssh_host: (String)
+            ssh_password: (String)
+            ssh_port: (String)
+            ssh_private_key: (String)
+            ssh_user: (String)
+            ssl_ca: (String)
+            ssl_ca_path: (String)
+            ssl_ca_path_set: (Boolean)
+            ssl_ca_set: (Boolean)
+            ssl_cert: (String)
+            ssl_cert_path: (String)
+            ssl_cert_path_set: (Boolean)
+            ssl_cert_set: (Boolean)
+            ssl_key: (String)
+            ssl_key_path: (String)
+            ssl_key_path_set: (Boolean)
+            ssl_key_set: (Boolean)
+            state: (String) The existence of a database.
+            successful_sync_time: (String) The latest synchronization time.
+            sync_error: (String) The error message if sync failed.
+            sync_status: (String) The sync status of the database.
+            tables: '(Block Set, Min: 1) (see below for nested schema)'
+            tenant_id: (String)
+            title: (String)
+            token: (String)
+            token_type: (String)
+            type: (String)
+            url: (String)
+            use_ssl: (Boolean)
+            username: (String)
+            vault: (List of Object) (see below for nested schema)
+            vault_ssl_ca: (String)
+            vault_ssl_cert: (String)
+            vault_ssl_key: (String)
+            verify_tls_certificate: (Boolean)
+            warehouse_id: (String)
+        importStatements: []
+    bytebase_database_group Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The database group resource.
+        name: bytebase_database_group Resource - terraform-provider-bytebase
+        title: bytebase_database_group Resource - terraform-provider-bytebase
+        argumentDocs:
+            condition: (String) The database group condition. Check the proto message https://github.com/bytebase/bytebase/blob/release/3.17.0/proto/v1/v1/database_group_service.proto#L186 for details.
+            id: (String) The ID of this resource.
+            matched_databases: (Set of String) The matched databases in the group.
+            project: (String) The project fullname in projects/{id} format.
+            resource_id: (String) The database group unique resource id.
+            title: (String) The database group title.
+        importStatements: []
+    bytebase_environment Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The environment resource.
+        name: bytebase_environment Resource - terraform-provider-bytebase
+        title: bytebase_environment Resource - terraform-provider-bytebase
+        argumentDocs:
+            blue: (Number) The amount of blue in the color as a value in the interval [0, 1].
+            color: '(Block List, Max: 1) The environment color. (see below for nested schema)'
+            green: (Number) The amount of green in the color as a value in the interval [0, 1].
+            id: (String) The ID of this resource.
+            name: (String) The environment readonly name in environments/{id} format.
+            order: (Number) The environment sorting order.
+            protected: (Boolean) The environment is protected or not.
+            red: (Number) The amount of red in the color as a value in the interval [0, 1].
+            resource_id: (String) The environment unique id.
+            title: (String) The environment display name.
+        importStatements: []
+    bytebase_group Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The group resource. Workspace domain is required for creating groups.
+        name: bytebase_group Resource - terraform-provider-bytebase
+        title: bytebase_group Resource - terraform-provider-bytebase
+        argumentDocs:
+            description: (String) The group description.
+            email: (String) The group email.
+            id: (String) The ID of this resource.
+            member: (String) The member in users/{email} format. Only allow add end users to the group.
+            members: (Block Set) The members in the group. (see below for nested schema)
+            name: (String) The group name in groups/{email} format.
+            role: (String) The member's role in the group, should be OWNER or MEMBER.
+            source: (String) Source means where the group comes from. For now we support Entra ID SCIM sync, so the source could be Entra ID.
+            title: (String) The group title.
+        importStatements: []
+    bytebase_iam_policy:
+        subCategory: ""
+        description: The IAM policy resource.
+        name: bytebase_iam_policy
+        title: bytebase_iam_policy Resource - terraform-provider-bytebase
+        examples:
+            - name: project
+              manifest: |-
+                {
+                  "bindings": {
+                    "readers": {
+                      "condition": {
+                        "database": "instances/prod/databases/payments",
+                        "expire_timestamp": "2027-12-31T00:00:00Z"
+                      },
+                      "members": [
+                        "group:team-a@example.com",
+                        "group:team-b@example.com"
+                      ],
+                      "role": "roles/sqlEditorReadUser"
+                    }
+                  },
+                  "parent": "${bytebase_project.payments.name}"
+                }
+              references:
+                parent: bytebase_project.payments.name
+        argumentDocs:
+            binding: (Block Set) The binding in the IAM policy. (see below for nested schema)
+            bindings: (Map of Object) Bindings keyed by a stable, user-chosen name. Cannot be used with iam_policy. (see below for nested schema)
+            condition: '(Object) The same fields as the legacy condition below: database, schema, tables, expire_timestamp, and environment_ids.'
+            database: (String) The accessible database full name in instances/{instance resource id}/databases/{database name} format. Only works for the role with bb.sql.x permissions.
+            environment_ids: (Set of String) The environment ID list to allow the DDL/DML operation in the SQL Editor. Only works for the role with bb.sql.ddl or bb.sql.dml permissions.
+            etag: (String) The server policy version used to detect concurrent writes.
+            expire_timestamp: (String) The expiration timestamp in YYYY-MM-DDThh:mm:ssZ format
+            iam_policy: '(Block List, Max: 1) (see below for nested schema)'
+            id: (String) The ID of this resource.
+            members: (Set of String) Members in the same formats supported by legacy bindings below. Must not be empty.
+            parent: (String) The IAM policy parent name for the policy, support "projects/{resource id}" or "workspaces/{workspace id}". Defaults to the workspace if not specified.
+            role: (String) The role full name in roles/{id} format.
+            schema: (String) The accessible schema in the database. Must configure with the database.
+            tables: (Set of String) The accessible table list. Must configure with the database.
+        importStatements: []
+    bytebase_idp Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The identity provider resource.
+        name: bytebase_idp Resource - terraform-provider-bytebase
+        title: bytebase_idp Resource - terraform-provider-bytebase
+        argumentDocs:
+            auth_endpoint: (String) The authorization endpoint from the OIDC well-known configuration.
+            auth_style: (String) The authentication style for client credentials. One of IN_PARAMS, IN_HEADER.
+            auth_url: (String) The authorization endpoint URL.
+            base_dn: (String) The base DN to search for users.
+            bind_dn: (String) The DN of the user to bind as a service account.
+            bind_password: (String) The password of the bind user.
+            client_id: (String) The OAuth2 client identifier.
+            client_secret: (String) The OAuth2 client secret.
+            display_name: (String) The field name of the display name in the IdP user info.
+            domain: (String) The domain for email matching when using this identity provider.
+            field_mapping: '(Block List, Min: 1, Max: 1) Mapping configuration for user attributes from LDAP response. (see below for nested schema)'
+            groups: (String) The field name of the groups in the IdP user info.
+            host: (String) The hostname or IP address of the LDAP server.
+            id: (String) The ID of this resource.
+            identifier: (String) The field name of the unique identifier in the IdP user info.
+            issuer: (String) The OIDC issuer URL.
+            ldap_config: '(Block List, Max: 1) The LDAP identity provider configuration. (see below for nested schema)'
+            name: (String) The identity provider full name in idps/{resource id} format.
+            oauth2_config: '(Block List, Max: 1) The OAuth2 identity provider configuration. (see below for nested schema)'
+            oidc_config: '(Block List, Max: 1) The OIDC identity provider configuration. (see below for nested schema)'
+            phone: (String) The field name of the primary phone in the IdP user info.
+            port: (Number) The port number of the LDAP server. Default port depends on security protocol.
+            resource_id: (String) The identity provider unique resource id.
+            scopes: (List of String) The list of OAuth2 scopes to request.
+            security_protocol: (String) The security protocol. One of START_TLS, LDAPS.
+            skip_tls_verify: (Boolean) Whether to skip TLS certificate verification.
+            title: (String) The identity provider display title.
+            token_url: (String) The token endpoint URL.
+            type: (String) The identity provider type. One of OAUTH2, OIDC, LDAP.
+            user_filter: (String) The filter to search for users, e.g. (uid=%s).
+            user_info_url: (String) The user information endpoint URL.
+        importStatements: []
+    bytebase_instance Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The instance resource.
+        name: bytebase_instance Resource - terraform-provider-bytebase
+        title: bytebase_instance Resource - terraform-provider-bytebase
+        argumentDocs:
+            access_key_id: (String) AWS access key ID.
+            activation: (Boolean) Whether assign license for this instance or not.
+            additional_addresses: (Block List) Additional addresses for MongoDB replica set. Only available for MONGODB engine. (see below for nested schema)
+            app_role: '(Block List, Max: 1) The Vault app role to get the password. (see below for nested schema)'
+            attribute: (String)
+            authentication_database: (String) The database to authenticate against for MongoDB. Only available for MONGODB engine.
+            authentication_private_key: (String, Sensitive) PKCS#8 private key for authentication.
+            authentication_private_key_passphrase: (String, Sensitive) Passphrase for encrypted private key.
+            authentication_type: '(String) Authentication type. Supported values depend on engine: COSMOSDB only supports AZURE_IAM; MSSQL supports PASSWORD, AZURE_IAM; ELASTICSEARCH supports PASSWORD, AWS_RDS_IAM; SPANNER, BIGQUERY only support GOOGLE_CLOUD_SQL_IAM; Most other engines support PASSWORD, GOOGLE_CLOUD_SQL_IAM, AWS_RDS_IAM. Default is PASSWORD.'
+            aws_credential: '(Block List, Max: 1) AWS IAM credential. Only valid when authentication_type is AWS_RDS_IAM. (see below for nested schema)'
+            aws_secrets_manager: '(Block List, Max: 1) The AWS Secrets Manager to get the database password. Reference doc https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html (see below for nested schema)'
+            azure_credential: '(Block List, Max: 1) Azure IAM credential. Only valid when authentication_type is AZURE_IAM. (see below for nested schema)'
+            client_id: (String) Azure client ID.
+            client_secret: (String, Sensitive) Azure client secret.
+            cloud_sql_ip_type: (String) Cloud SQL IP type. Only available when authentication_type is GOOGLE_CLOUD_SQL_IAM. Defaults to PUBLIC.
+            connection_limit: (Number)
+            content: (String, Sensitive) GCP service account JSON content.
+            data_sources: '(Block Set, Min: 1) The connection for the instance. You can configure read-only or admin connection account here. (see below for nested schema)'
+            database: (String) The database for the instance, you can set this if the engine type is POSTGRES.
+            databases: (Set of String) The databases full name in the resource.
+            direct_connection: (Boolean) Use direct connection to MongoDB node. Only available for MONGODB engine.
+            engine: '(String) The instance engine. Supported engines: MYSQL, POSTGRES, TIDB, SNOWFLAKE, CLICKHOUSE, MONGODB, REDIS, ORACLE, SPANNER, MSSQL, REDSHIFT, MARIADB, OCEANBASE, STARROCKS, DORIS, HIVE, ELASTICSEARCH, BIGQUERY, DYNAMODB, DATABRICKS, COCKROACHDB, COSMOSDB, TRINO, CASSANDRA.'
+            engine_name: (String) The name for secret engine.
+            engine_version: (String) The engine version.
+            environment: (String) The environment full name for the instance in environments/{environment id} format.
+            external_id: (String) External ID for additional security when assuming role.
+            external_link: (String) The external console URL managing this instance (e.g. AWS RDS console, your in-house DB instance console)
+            external_secret: '(Block List, Max: 1) The external secret to get the database password. Only available when authentication_type is PASSWORD. Requires instance license. Learn more: https://docs.bytebase.com/get-started/connect/overview#secret-manager-integration (see below for nested schema)'
+            extra_connection_parameters: (Map of String) Extra connection parameters as key-value pairs. Only available for MYSQL, MARIADB, OCEANBASE, POSTGRES, ORACLE, MSSQL, MONGODB.
+            gcp_credential: '(Block List, Max: 1) GCP IAM credential (service account JSON). Only valid when authentication_type is GOOGLE_CLOUD_SQL_IAM. (see below for nested schema)'
+            gcp_secret_manager: '(Block List, Max: 1) The GCP Secret Manager to get the database password. Reference doc https://cloud.google.com/secret-manager/docs (see below for nested schema)'
+            host: (String) Host or socket for your instance, or the account name if the instance type is Snowflake. Not required for some engines like DYNAMODB.
+            id: (String) The ID of this resource.
+            instance: (String) The instance component of the Kerberos principal.
+            instance_id: (String) GCP instance ID. Only available for SPANNER engine.
+            kdc_host: (String) The hostname of the Key Distribution Center (KDC).
+            kdc_port: (String) The port of the Key Distribution Center (KDC).
+            kdc_transport_protocol: (String) The transport protocol for KDC communication (tcp or udp).
+            kerberos: '(Block List, Max: 1) Kerberos configuration. (see below for nested schema)'
+            keytab: (String, Sensitive) The keytab file contents for authentication (base64 encoded).
+            labels: (Map of String) Labels are key-value pairs that can be attached to the instance.
+            last_sync_time: (String) The last time the instance was synced.
+            list_all_databases: (Boolean) List all databases in this instance. If false, will only list 500 databases.
+            master_name: (String) Redis Sentinel master name. Only available for REDIS engine.
+            master_password: (String, Sensitive) Redis Sentinel master password. Only available for REDIS engine.
+            master_username: (String) Redis Sentinel master username. Only available for REDIS engine.
+            name: (String) The instance full name in instances/{resource id} or projects/{project}/instances/{resource id} format.
+            parent: (String) The parent project in projects/{project} format. Omit for a workspace-owned instance.
+            password: (String, Sensitive) The connection user password used by Bytebase to perform DDL and DML operations.
+            password_key_name: (String) The key name for the password.
+            port: (String) The port for your instance. Not required for some engines like SPANNER, BIGQUERY.
+            primary: (String) The primary component of the Kerberos principal.
+            project_id: (String) GCP project ID. Only available for SPANNER and BIGQUERY engines.
+            realm: (String) The Kerberos realm.
+            redis_type: '(String) Redis deployment type: STANDALONE, SENTINEL, CLUSTER. Only available for REDIS engine.'
+            region: (String) AWS region (e.g., us-east-1). Only available when authentication_type is AWS_RDS_IAM.
+            replica_set: (String) The replica set name for MongoDB. Only available for MONGODB engine.
+            resource_id: (String) The instance unique resource id.
+            role_arn: (String) ARN of IAM role to assume for cross-account access.
+            role_id: (String, Sensitive) The app role id.
+            role_name: (String)
+            roles: (List of Object) Database roles available in this instance. (see below for nested schema)
+            sasl_config: '(Block List, Max: 1) SASL authentication configuration. Only available for HIVE engine. (see below for nested schema)'
+            secret: (String, Sensitive) The secret id for the role without ttl.
+            secret_access_key: (String, Sensitive) AWS secret access key.
+            secret_name: (String) The secret name to store the password.
+            secret_type: (String) The secret id type, can be PLAIN (plain text for the secret) or ENVIRONMENT (envirionment name for the secret).
+            service_name: (String) Oracle service name. Only available for ORACLE engine.
+            session_token: (String, Sensitive) AWS session token.
+            sid: (String) Oracle System Identifier (SID). Only available for ORACLE engine.
+            skip_vault_tls_verification: (Boolean) Whether to skip TLS certificate verification when Bytebase connects to Vault.
+            srv: (Boolean) Use DNS SRV record for MongoDB connection. Only available for MONGODB engine.
+            ssh_host: (String) SSH tunnel server hostname. Only available for MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD authentication.
+            ssh_password: (String, Sensitive) SSH tunnel password. Only available for MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD authentication.
+            ssh_port: (String) SSH tunnel server port. Only available for MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD authentication.
+            ssh_private_key: (String, Sensitive) SSH tunnel private key. Only available for MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD authentication.
+            ssh_user: (String) SSH tunnel username. Only available for MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD authentication.
+            ssl_ca: (String, Sensitive) The inline PEM CA certificate. Mutually exclusive with ssl_ca_path.
+            ssl_ca_path: (String) Absolute filesystem path to the CA certificate on the Bytebase server. Mutually exclusive with ssl_ca.
+            ssl_ca_path_set: (Boolean) Whether a CA certificate path has been configured.
+            ssl_ca_set: (Boolean) Whether an inline CA certificate has been configured.
+            ssl_cert: (String, Sensitive) The inline PEM client certificate. Mutually exclusive with ssl_cert_path.
+            ssl_cert_path: (String) Absolute filesystem path to the client certificate on the Bytebase server. Mutually exclusive with ssl_cert.
+            ssl_cert_path_set: (Boolean) Whether a client certificate path has been configured.
+            ssl_cert_set: (Boolean) Whether an inline client certificate has been configured.
+            ssl_key: (String, Sensitive) The inline PEM client private key. Mutually exclusive with ssl_key_path.
+            ssl_key_path: (String) Absolute filesystem path to the client private key on the Bytebase server. Mutually exclusive with ssl_key.
+            ssl_key_path_set: (Boolean) Whether a client private key path has been configured.
+            ssl_key_set: (Boolean) Whether an inline client private key has been configured.
+            state: (String) The lifecycle state of the instance.
+            sync_databases: (Set of String) Enable sync for following databases. Default empty, means sync all schemas & databases.
+            sync_interval: (Number) How often the instance is synced in seconds. Default 0, means never sync. Require instance license to enable this feature.
+            tenant_id: (String) Azure tenant ID.
+            title: (String) The instance title.
+            token: '(String, Sensitive) The root token without TTL. Learn more: https://developer.hashicorp.com/vault/docs/commands/operator/generate-root'
+            token_type: (String) How to interpret the token field. PLAIN (the literal token value, default), ENVIRONMENT (the name of an environment variable on the Bytebase server holding the token), or FILE (a path to a file on the Bytebase server holding the token).
+            type: (String) The data source type. Should be ADMIN or READ_ONLY. The READ_ONLY data source requires the instance license.
+            url: (String) The Vault URL.
+            use_ssl: (Boolean) Enable SSL connection. Required to use SSL certificates.
+            username: (String) The connection user name used by Bytebase to perform DDL and DML operations.
+            valid_until: (String)
+            vault: '(Block List, Max: 1) The Valut to get the database password. Reference doc https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2 (see below for nested schema)'
+            vault_ssl_ca: (String, Sensitive) The inline PEM CA certificate for verifying the Vault server.
+            vault_ssl_cert: (String, Sensitive) The inline PEM client certificate for mutual TLS authentication with Vault.
+            vault_ssl_key: (String, Sensitive) The inline PEM client private key for mutual TLS authentication with Vault.
+            verify_tls_certificate: (Boolean) Enable TLS certificate verification for SSL connections.
+            warehouse_id: (String) Databricks warehouse ID. Only available for DATABRICKS engine.
+        importStatements: []
+    bytebase_policy Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The policy resource.
+        name: bytebase_policy Resource - terraform-provider-bytebase
+        title: bytebase_policy Resource - terraform-provider-bytebase
+        argumentDocs:
+            algorithm: '(Block List, Max: 1) Mask applied when the rule matches. Use exactly one mask. Mutually exclusive with semantic_type. (see below for nested schema)'
+            allow_admin_data_source: (Boolean) Allow using the admin data source to query in the SQL editor. If true, users can select the admin data source or read-only data source. If false, when read-only data source is configured, users are forced to use the read-only data source; otherwise fallback to admin data source.
+            automatic: (Boolean) If all check pass, the change will be rolled out and executed automatically.
+            columns: (Set of String)
+            condition: (String) The condition expression
+            content: (String) Nonblank natural-language SQL review instructions, up to 65,536 UTF-8 bytes.
+            database: (String) The database full name in instances/{instance resource id}/databases/{database name} format
+            disable_copy_data: (Boolean) Disable copying data in the SQL editor
+            disable_download: (Boolean) Hide the Download destination in the SQL Editor. Workspace-level only. Does not restrict the Export API or configured storage destinations. Omit to preserve the server value.
+            disable_export: (Boolean, Deprecated) Deprecated compatibility field. Always false; true is rejected.
+            end: (Number) End index (exclusive).
+            enforce: (Boolean) Decide if the policy is enforced.
+            exemptions: (Block Set) (see below for nested schema)
+            expire_timestamp: (String) The expiration timestamp in YYYY-MM-DDThh:mm:ss.000Z format
+            full_mask: '(Block List, Max: 1) Replace the entire value. (see below for nested schema)'
+            global_masking_policy: '(Block List, Max: 1) (see below for nested schema)'
+            id: (String) The ID of this resource.
+            inherit_from_parent: (Boolean) Decide if the policy should inherit from the parent.
+            inner_outer_mask: '(Block List, Max: 1) Mask the inner or outer part of the value. (see below for nested schema)'
+            masking_exemption_policy: '(Block List, Max: 1) (see below for nested schema)'
+            maximum_result_rows: (Number) The return rows limit. If the value <= 0, will be treated as no limit. The default value is -1.
+            md5_mask: '(Block List, Max: 1) Legacy MD5 masking. Prefer sha256_mask for new rules. (see below for nested schema)'
+            members: (Set of String)
+            name: (String) The policy full name
+            parent: (String) The policy parent name for the policy, support workspaces/{workspace id}, projects/{resource id}, environments/{resource id}, instances/{resource id}, or instances/{resource id}/databases/{database name}. Defaults to the workspace if not specified.
+            prefix_len: (Number) Length of the prefix.
+            query_data_policy: '(Block List, Max: 1) The policy for query data (see below for nested schema)'
+            range_mask: '(Block List, Max: 1) Replace selected slices of the value. Only existing legacy range masks can omit slices. (see below for nested schema)'
+            raw_expression: (String) The raw CEL expression. We will use it as the masking exemption and ignore the "database"/"schema"/"table"/"columns"/"expire_timestamp" fields if you provide the raw expression.
+            reason: (String) The reason for the masking exemption
+            review_ai_policy: '(Block List, Max: 1) Optional custom instructions for AI SQL review. Supported for workspaces and projects. Both policies apply when enforced, and project instructions take precedence on conflicts. Not required to enable AI SQL review. (see below for nested schema)'
+            review_rule_policy: '(Block List, Max: 1) The standard review rule policy. Supported for workspaces and projects. A project policy overrides the workspace policy. (see below for nested schema)'
+            roles: (Set of String) If any roles are specified, Bytebase requires users with those roles to manually roll out the change.
+            rollout_policy: '(Block List, Max: 1) Control issue rollout. Learn more: https://docs.bytebase.com/change-database/environment-policy/rollout-policy (see below for nested schema)'
+            rules: (Block List) (see below for nested schema)
+            salt: (String, Sensitive) Legacy MD5 salt. Stored in Terraform state.
+            schema: (String)
+            semantic_type: (String) Legacy masking action, not a column tag. Use a custom type with a mask, bb.default or bb.default-partial. Set either semantic_type or algorithm, not both. Existing fallback rules can keep both unset.
+            sha256_mask: '(Block List, Max: 1) Hash with SHA-256 using a salt generated by Bytebase for each query. (see below for nested schema)'
+            slices: (Block List) (see below for nested schema)
+            start: (Number) Start index (inclusive).
+            substitution: (String) Replacement string, at most 16 bytes.
+            suffix_len: (Number) Length of the suffix.
+            table: (String)
+            title: (String) The title for the rule
+            type: (String) The policy type.
+        importStatements: []
+    bytebase_project Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The project resource.
+        name: bytebase_project Resource - terraform-provider-bytebase
+        title: bytebase_project Resource - terraform-provider-bytebase
+        argumentDocs:
+            allow_just_in_time_access: (Boolean) Whether to allow just-in-time access in this project.
+            allow_last_plan_editor_approval: (Boolean) Whether to allow the last plan editor to approve the issue.
+            allow_request_role: (Boolean) Whether to allow requesting roles in this project.
+            allow_self_approval: (Boolean) Whether to allow the issue creator to self-approve the issue.
+            blue: (Number) The amount of blue in the color as a value in the interval [0, 1].
+            ci_sampling_size: (Number) The maximum databases of rows to sample during CI data validation. Without specification, sampling is disabled, resulting in a full validation.
+            color: '(Block List, Max: 1) The label color. (see below for nested schema)'
+            data_classification_config_id: (String) The data classification configuration ID for the project.
+            databases: (Set of String) The database full names assigned to the project. Omit this field to observe assignments made outside this resource without changing them; set it explicitly to manage the complete set, including databases = [] to clear it.
+            direct_message: (Boolean)
+            enforce_issue_title: (Boolean) Enforce issue title created by user instead of generated by Bytebase.
+            enforce_sql_review: (Boolean) Whether to enforce SQL review checks to pass before issue creation. If enabled, issues cannot be created when SQL review finds errors.
+            execution_retry_policy: (Number) The maximum number of retries for the lock timeout issue.
+            export_setting: '(Block List, Max: 1) The project export destination. Omit the block to preserve the current destination; configure an empty export_setting {} block to clear it. (see below for nested schema)'
+            force_issue_labels: (Boolean) Force issue labels to be used when creating an issue.
+            green: (Number) The amount of green in the color as a value in the interval [0, 1].
+            group: (String) The group this label belongs to.
+            id: (String) The ID of this resource.
+            issue_labels: '(Block List) Labels available for tagging issues in this project. Terraform owns this list: remove every issue_labels block to clear the labels stored in Bytebase. (see below for nested schema)'
+            labels: '(Map of String) Labels are key-value pairs that can be attached to the project. For example, { "environment": "production", "team": "backend" }. Unlike issue_labels, omitting this field leaves the labels stored in Bytebase untouched; set labels = {} to clear them.'
+            name: (String) The project full name in projects/{resource id} format.
+            notification_types: (Set of String)
+            parallel_tasks_per_rollout: (Number) The maximum number of parallel tasks to run during the rollout.
+            postgres_database_tenant_mode: (Boolean) Whether to enable the database tenant mode for PostgreSQL. If enabled, the issue will be created with the pre-appended "set role <db_owner>" statement.
+            red: (Number) The amount of red in the color as a value in the interval [0, 1].
+            require_issue_approval: (Boolean) Whether to require issue approval before rollout.
+            require_plan_check_no_error: (Boolean) Whether to require plan check to have no error before rollout.
+            resource_id: (String) The project unique resource id. Cannot change this after created.
+            sharepoint: '(Block List, Max: 1) The project''s SharePoint export destination. (see below for nested schema)'
+            title: (String) The project title.
+            type: (String)
+            url: (String) The HTTPS SharePoint Online URL of a document library or folder. Read values use the canonical URL.
+            value: (String) The label value/name.
+            webhooks: (List of Object) The webhooks in the project. Webhook URLs are write-only and are preserved in resource state; webhook identity for updates uses the (title, type) pair, and duplicate (title, type) pairs are rejected at plan time. (see below for nested schema)
+        importStatements: []
+    bytebase_review_config Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The review config resource.
+        name: bytebase_review_config Resource - terraform-provider-bytebase
+        title: bytebase_review_config Resource - terraform-provider-bytebase
+        argumentDocs:
+            comment_convention_payload: '(Block List, Max: 1) Comment convention payload for rules: COLUMN_COMMENT, TABLE_COMMENT. (see below for nested schema)'
+            enabled: (Boolean) Enable the SQL review config
+            engine: (String) The rule for the database engine.
+            format: (String) The naming format regex pattern.
+            id: (String) The ID of this resource.
+            level: (String) The rule level.
+            max_length: (Number) The maximum length for the comment.
+            naming_case_payload: '(Boolean) Naming case payload for rule: NAMING_IDENTIFIER_CASE. Set to true for UPPER case, false for LOWER case.'
+            naming_payload: '(Block List, Max: 1) Naming payload for rules: NAMING_TABLE, NAMING_COLUMN, NAMING_COLUMN_AUTO_INCREMENT, NAMING_INDEX_FK, NAMING_INDEX_IDX, NAMING_INDEX_UK, NAMING_INDEX_PK, TABLE_DROP_NAMING_CONVENTION. (see below for nested schema)'
+            number_payload: '(Number) Number payload for rules: STATEMENT_INSERT_ROW_LIMIT, STATEMENT_AFFECTED_ROW_LIMIT, STATEMENT_WHERE_MAXIMUM_LOGICAL_OPERATOR_COUNT, STATEMENT_MAXIMUM_LIMIT_VALUE, STATEMENT_MAXIMUM_JOIN_TABLE_COUNT, STATEMENT_MAXIMUM_STATEMENTS_IN_TRANSACTION, COLUMN_MAXIMUM_CHARACTER_LENGTH, COLUMN_MAXIMUM_VARCHAR_LENGTH, COLUMN_AUTO_INCREMENT_INITIAL_VALUE, INDEX_KEY_NUMBER_LIMIT, INDEX_TOTAL_NUMBER_LIMIT, TABLE_TEXT_FIELDS_TOTAL_LENGTH, TABLE_LIMIT_SIZE, SYSTEM_COMMENT_LENGTH, ADVICE_ONLINE_MIGRATION.'
+            required: (Boolean) Whether the comment is required.
+            resource_id: (String) The unique resource id for the review config.
+            resources: (Set of String) Resources using the config. We support attach the review config for environments or projects with format {resurce}/{resource id}. For example, environments/test, projects/sample.
+            rules: '(Block Set, Min: 1) The SQL review rules. (see below for nested schema)'
+            string_array_payload: '(List of String) String array payload for rules: COLUMN_REQUIRED, COLUMN_TYPE_DISALLOW_LIST, INDEX_PRIMARY_KEY_TYPE_ALLOWLIST, INDEX_TYPE_ALLOW_LIST, SYSTEM_CHARSET_ALLOWLIST, SYSTEM_COLLATION_ALLOWLIST, SYSTEM_FUNCTION_DISALLOWED_LIST, TABLE_DISALLOW_DDL, TABLE_DISALLOW_DML.'
+            string_payload: '(String) String payload for rule: STATEMENT_QUERY_MINIMUM_PLAN_LEVEL.'
+            title: (String) The title for the review config.
+            type: (String) The rule unique type. Check https://www.bytebase.com/docs/sql-review/review-rules for all rules
+        importStatements: []
+    bytebase_role Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The role resource. Require ENTERPRISE subscription. Check the docs https://www.bytebase.com/docs/administration/custom-roles/?source=terraform for more information.
+        name: bytebase_role Resource - terraform-provider-bytebase
+        title: bytebase_role Resource - terraform-provider-bytebase
+        argumentDocs:
+            description: (String) The role description.
+            id: (String) The ID of this resource.
+            name: (String) The role full name in roles/{resource id} format.
+            permissions: (Set of String) The role permissions. Permissions should start with "bb." prefix. Check https://github.com/bytebase/bytebase/blob/release/3.17.0/backend/common/permission/permission.yaml for all permissions.
+            resource_id: (String) The role unique resource id.
+            title: (String) The role title.
+            type: (String) The role type.
+        importStatements: []
+    bytebase_service_account Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The service account resource.
+        name: bytebase_service_account Resource - terraform-provider-bytebase
+        title: bytebase_service_account Resource - terraform-provider-bytebase
+        argumentDocs:
+            create_time: (String) The timestamp when the service account was created.
+            email: (String) The service account email.
+            id: (String) The ID of this resource.
+            name: (String) The service account name in serviceAccounts/{email} format.
+            parent: '(String) The parent resource. Format: projects/{project} for project-level, workspaces/{workspace id} for workspace-level. Defaults to the workspace if not specified.'
+            service_account_id: (String) The ID for the service account, which becomes part of the email.
+            state: (String) The service account state.
+            title: (String) The display title of the service account.
+        importStatements: []
+    bytebase_setting Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The setting resource.
+        name: bytebase_setting Resource - terraform-provider-bytebase
+        title: bytebase_setting Resource - terraform-provider-bytebase
+        argumentDocs:
+            access_token_duration_in_seconds: (Number) The duration for access token in seconds. Default is 3600 (1 hour). The duration should be at least 60 (one minute).
+            agent_id: (String) The WeCom agent id. This value is write-only and will not be stored in Terraform state.
+            ai: '(Block List, Max: 1) The AI workspace setting. Omitted fields are not changed. AI provider settings are managed by the server in SaaS mode. Removing the Terraform resource preserves the server''s AI settings. To disable AI SQL review, set sql_review_enabled to false and apply before removal. On self-hosted instances, set enabled to false and apply to disable general AI. (see below for nested schema)'
+            algorithm: '(Block List, Max: 1) Optional legacy fallback. Configure algorithms on global masking rules for new policies. (see below for nested schema)'
+            announcement: '(Block List, Max: 1) Custom announcement. Will show as a banner in the Bytebase UI. Require ENTERPRISE subscription. (see below for nested schema)'
+            api_key: (String, Sensitive) The AI API key. The server redacts it on reads, so the configured value is retained in Terraform state. Omit to preserve the existing key. Cannot be changed in SaaS mode.
+            app_id: (String) The Feishu app id. This value is write-only and will not be stored in Terraform state.
+            app_im: '(Block List, Max: 1) The APP_IM workspace setting. Configures Slack/Feishu/Wecom/Lark/DingTalk/Teams integrations. All credential and identifier fields are write-only — the server returns empty payloads on GET, so values cannot round-trip through state. This resource owns all six integrations: omitted blocks disable those integrations, and destroying the resource disables all integrations. (see below for nested schema)'
+            app_secret: (String) The Feishu app secret. This value is write-only and will not be stored in Terraform state.
+            approval_flow: (Block List) Configure risk level and approval flow for different tasks. Require ENTERPRISE subscription. (see below for nested schema)
+            background: '(Block List, Max: 1) The background color of the banner. (see below for nested schema)'
+            blue: (Number) The amount of blue in the color as a value in the interval [0, 1].
+            capability: '(String) The workspace MCP capability ceiling: DISABLED, READ_ONLY, or READ_WRITE. MCP sessions remain bounded by the connected user''s permissions.'
+            classification: '(Block List, Max: 1) Classification for data masking. Require ENTERPRISE subscription. (see below for nested schema)'
+            classifications: '(Block Set, Min: 1) (see below for nested schema)'
+            client_id: (String) The DingTalk client id. This value is write-only and will not be stored in Terraform state.
+            client_secret: (String) The DingTalk client secret. This value is write-only and will not be stored in Terraform state.
+            client_secret_set: (Boolean) Whether the server stores a SharePoint application secret. The secret is never returned.
+            client_secret_version: (Number) Local rotation marker, not a server version. Set to at least 1 with client_secret and increment to rotate it. Unrelated updates never resend an unchanged secret.
+            color: '(Block List, Max: 1) The environment color. (see below for nested schema)'
+            condition: (String) The condition that is associated with the rule. Check the proto message https://github.com/bytebase/bytebase/blob/release/3.17.0/proto/v1/v1/setting_service.proto#L291 for details.
+            corp_id: (String) The WeCom corp id. This value is write-only and will not be stored in Terraform state.
+            database_change_mode: (String) The workspace database change mode, support EDITOR or PIPELINE. Default PIPELINE
+            description: (String)
+            dingtalk: '(Block List, Max: 1) DingTalk integration. (see below for nested schema)'
+            disallow_password_signin: (Boolean) Whether to disallow password signin (except workspace admins). Require ENTERPRISE subscription
+            disallow_signup: (Boolean) Disallow self-service signup, users can only be invited by the owner. Require PRO subscription.
+            domains: (List of String) The workspace domain, e.g. bytebase.com. Required for the group
+            enable_audit_log_stdout: (Boolean) Enable audit logging to stdout in structured JSON format. Requires TEAM or ENTERPRISE license.
+            enabled: (Boolean) Whether AI features are enabled. Cannot be changed in SaaS mode.
+            end: (Number) End index (exclusive).
+            endpoint: (String) The AI API endpoint. Required when AI is enabled. Cannot be changed in SaaS mode.
+            enforce_identity_domain: (Boolean) Only user and group from the domains can be created and login.
+            environment: '(Block List, Min: 1) (see below for nested schema)'
+            environment_setting: (Block List) The environment (see below for nested schema)
+            export: '(Block List, Max: 1) The workspace SharePoint export application. Requires the SharePoint export license feature and a self-hosted server. Omitted fields preserve server values. Configure an empty export {} block to clear the application and its secret. Destroying the resource preserves these shared credentials. (see below for nested schema)'
+            external_url: '(String) The URL user visits Bytebase. The external URL is used for: 1. Constructing the correct callback URL when configuring the VCS provider. The callback URL points to the frontend; 2. Creating the correct webhook endpoint when configuring the project GitOps workflow. The webhook endpoint points to the backend.'
+            feishu: '(Block List, Max: 1) Feishu integration. (see below for nested schema)'
+            flow: '(Block List, Min: 1) (see below for nested schema)'
+            full_mask: '(Block List, Max: 1) Replace the entire value. (see below for nested schema)'
+            green: (Number) The amount of green in the color as a value in the interval [0, 1].
+            id: (String) The ID of this resource.
+            inactive_session_timeout_in_seconds: (Number) The inactivity timeout for a session, in seconds. Zero disables the timeout. Requires the token duration control license feature.
+            inner_outer_mask: '(Block List, Max: 1) Mask the inner or outer part of the value. (see below for nested schema)'
+            lark: '(Block List, Max: 1) Lark integration. (see below for nested schema)'
+            level: (Number) The classification sensitivity level. Maps to Level.level.
+            levels: '(Block Set, Min: 1) (see below for nested schema)'
+            link: (String) The optional link, user can follow the link to check extra details
+            maximum_request_expiration_in_seconds: (Number) The max expiration duration in seconds for data access requests. If the value is less than or equal to 0, we will remove the setting. AKA no limit.
+            maximum_role_expiration_in_seconds: '(Number) The max expiration duration in seconds for request role. Deprecated: use just-in-time access request flows instead. If the value is less than or equal to 0, we will remove the setting. AKA no limit.'
+            mcp: '(Block List, Max: 1) The MCP workspace setting. Removing the Terraform resource disables MCP for the workspace. (see below for nested schema)'
+            md5_mask: '(Block List, Max: 1) Legacy MD5 masking. Prefer sha256_mask for new rules. (see below for nested schema)'
+            min_length: (Number) min_length is the minimum length for password, should be no less than 8.
+            model: (String) The AI model. Required when AI is enabled. Cannot be changed in SaaS mode.
+            name: (String) The setting name in settings/{name} format. Supports "WORKSPACE_APPROVAL", "WORKSPACE_PROFILE", "DATA_CLASSIFICATION", "SEMANTIC_TYPES", "ENVIRONMENT", "APP_IM", "AI", "MCP", and "EXPORT".
+            password_restriction: '(Block List, Max: 1) Password restriction settings. (see below for nested schema)'
+            password_rotation_in_seconds: (Number) password_rotation requires users to reset their password after the duration. The duration should be at least 86400 (one day).
+            prefix_len: (Number) Length of the prefix.
+            protected: (Boolean) The environment is protected or not.
+            provider: (String) AI provider. Cannot be changed in SaaS mode.
+            query_timeout_in_seconds: (Number) The maximum time allowed for a query to run in SQL Editor, in seconds. No limit when the value <= 0.
+            range_mask: '(Block List, Max: 1) Replace selected slices of the value. Only existing legacy range masks can omit slices. (see below for nested schema)'
+            red: (Number) The amount of red in the color as a value in the interval [0, 1].
+            refresh_token_duration_in_seconds: (Number) The duration for refresh token in seconds. Default is 604800 (7 days). The duration should be at least 3600 (one hour).
+            require_letter: (Boolean) require_letter requires the password must contain at least one letter, regardless of upper case or lower case.
+            require_number: (Boolean) require_number requires the password must contain at least one number.
+            require_reset_password_for_first_login: (Boolean) require_reset_password_for_first_login requires users to reset their password after the 1st login.
+            require_special_character: (Boolean) require_special_character requires the password must contain at least one special character.
+            require_uppercase_letter: (Boolean) require_uppercase_letter requires the password must contain at least one upper case letter.
+            robot_code: (String) The DingTalk robot code. This value is write-only and will not be stored in Terraform state.
+            roles: (List of String) The role require to review in this step
+            rules: '(Block List, Min: 1) Rules are evaluated in order, first matching rule applies. (see below for nested schema)'
+            salt: (String, Sensitive) Legacy MD5 salt. Stored in Terraform state.
+            secret: (String) The WeCom secret. This value is write-only and will not be stored in Terraform state.
+            semantic_types: (Block Set) Semantic types for data masking. Require ENTERPRISE subscription. (see below for nested schema)
+            sha256_mask: '(Block List, Max: 1) Hash with SHA-256 using a salt generated by Bytebase for each query. (see below for nested schema)'
+            sharepoint: '(Block List, Max: 1) The Microsoft Entra application used to upload exports to SharePoint. (see below for nested schema)'
+            slack: '(Block List, Max: 1) Slack integration. (see below for nested schema)'
+            slices: (Block List) (see below for nested schema)
+            source: (String) The source for this rule can be CHANGE_DATABASE, CREATE_DATABASE, REQUEST_ROLE, or REQUEST_ACCESS. If the source is not set, the condition must only contain "resource.project_id" or "true", and the rule will serve as a fallback without a specific source.
+            sql_result_size: (Number) The size limit in bytes for SQL query results. The default value is 100MB.
+            sql_review_enabled: (Boolean) Whether AI SQL review is enabled. Enabling it requires a Bytebase plan that includes AI SQL review. This does not change whether general AI features are enabled. In SaaS mode, configure only this field.
+            start: (Number) Start index (inclusive).
+            substitution: (String) Replacement string, at most 16 bytes.
+            suffix_len: (Number) Length of the suffix.
+            teams: '(Block List, Max: 1) Microsoft Teams integration. (see below for nested schema)'
+            tenant_id: (String) The Teams tenant id. This value is write-only and will not be stored in Terraform state.
+            text: (String) The text of announcement. Leave it as empty string can clear the announcement
+            theme: '(Block List, Max: 1) Banner colors. Built-in presets (info/warning/critical) are a frontend-only concept that seeds these colors; the store only holds them. (see below for nested schema)'
+            title: (String)
+            token: (String) The Slack bot token. This value is write-only and will not be stored in Terraform state.
+            type: (String) INNER or OUTER.
+            version: (String) The API version reported by Bytebase. Read-only.
+            watermark: (Boolean) Whether to display watermark on pages. Requires ENTERPRISE license.
+            wecom: '(Block List, Max: 1) WeCom integration. (see below for nested schema)'
+            workspace_profile: '(Block List, Max: 1) (see below for nested schema)'
+        importStatements: []
+    bytebase_user Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The user resource.
+        name: bytebase_user Resource - terraform-provider-bytebase
+        title: bytebase_user Resource - terraform-provider-bytebase
+        argumentDocs:
+            email: (String) The user email.
+            id: (String) The ID of this resource.
+            last_change_password_time: (String) The user last change password time.
+            last_login_time: (String) The user last login time.
+            mfa_enabled: (Boolean) The mfa_enabled flag means if the user has enabled MFA.
+            name: (String) The user name in users/{email} format.
+            password: (String) The user login password. This value is write-only and will not be stored in Terraform state.
+            phone: (String) The user phone.
+            source: (String) Source means where the user comes from. For now we support Entra ID SCIM sync, so the source could be Entra ID.
+            state: (String) The user is deleted or not.
+            title: (String) The user title.
+        importStatements: []
+    bytebase_workload_identity Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The workload identity resource.
+        name: bytebase_workload_identity Resource - terraform-provider-bytebase
+        title: bytebase_workload_identity Resource - terraform-provider-bytebase
+        argumentDocs:
+            allowed_audiences: (List of String) The audiences a token may be minted for. A token authenticates if its aud claim matches any entry.
+            create_time: (String) The timestamp when the workload identity was created.
+            email: (String) The workload identity email.
+            id: (String) The ID of this resource.
+            issuer_url: (String) The OIDC issuer URL. The token exchange fetches its OpenID configuration to verify a token.
+            jwks_url: (String) The optional JWKS endpoint. When omitted, Bytebase discovers the endpoint from issuer_url.
+            name: (String) The workload identity name in workloadIdentities/{email} format.
+            parent: '(String) The parent resource. Format: projects/{project} for project-level, workspaces/{workspace id} for workspace-level. Defaults to the workspace if not specified.'
+            provider_type: '(String) The provider type. Supported values: GITHUB, GITLAB, OIDC.'
+            state: (String) The workload identity state.
+            subject_pattern: (String) The subject a token must carry (e.g., "repo:owner/repo:ref:refs/heads/main"). A trailing "" is a prefix match and must pin at least the owner segment, so "repo:my-org/" is accepted and "repo:*" is not.
+            title: (String) The display title of the workload identity.
+            workload_identity_config: '(Block List, Min: 1, Max: 1) The workload identity configuration for OIDC token validation. (see below for nested schema)'
+            workload_identity_id: (String) The ID for the workload identity, which becomes part of the email.
+        importStatements: []
+    bytebase_workspace Resource - terraform-provider-bytebase:
+        subCategory: ""
+        description: The workspace resource.
+        name: bytebase_workspace Resource - terraform-provider-bytebase
+        title: bytebase_workspace Resource - terraform-provider-bytebase
+        argumentDocs:
+            expires_time: (String)
+            id: (String) The ID of this resource.
+            instances: (Number)
+            license: (String) Write-only workspace license key. Terraform uploads new or changed keys without storing them in state. Omitting the key or setting it to an empty string preserves the installed license. After import or upgrade from a version without license_fingerprint, Terraform uploads the configured key once. Check that it is current before applying.
+            license_fingerprint: (String, Sensitive) SHA-256 fingerprint of the last license uploaded by this resource. It tracks configuration changes, not license changes made outside Terraform.
+            logo: (String) The branding logo as a data URI (e.g. data:image/png;base64,...).
+            name: (String) The workspace full name in workspaces/{id} format.
+            plan: (String)
+            seats: (Number)
+            subscription: (List of Object) The current subscription of the workspace. (see below for nested schema)
+            title: (String) The workspace title.
+            trialing: (Boolean)
+        importStatements: []

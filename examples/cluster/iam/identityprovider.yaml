@@ -1,0 +1,33 @@
+apiVersion: iam.bytebase.crossplane.io/v1alpha1
+kind: IdentityProvider
+metadata:
+  name: example-oidc
+spec:
+  forProvider:
+    title: Example OIDC
+    domain: example.com
+    type: OIDC
+    oidcConfig:
+      issuer: https://accounts.google.com
+      clientId: example
+      clientSecretSecretRef:
+        name: example-oidc
+        key: clientSecret
+        namespace: crossplane-system
+      scopes:
+        - openid
+        - email
+      authStyle: IN_PARAMS
+      fieldMapping:
+        identifier: email
+  providerConfigRef:
+    name: default
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: example-oidc
+  namespace: crossplane-system
+type: Opaque
+stringData:
+  clientSecret: example-client-secret

@@ -1,0 +1,14 @@
+apiVersion: instance.bytebase.crossplane.io/v1alpha1
+kind: Database
+metadata:
+  name: example-app
+spec:
+  forProvider:
+    # The database must exist, and must have been synced by the instance.
+    name: instances/example-pg/databases/app
+    projectRef:
+      name: example
+    labels:
+      tier: backend
+  providerConfigRef:
+    name: default

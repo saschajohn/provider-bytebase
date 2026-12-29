@@ -1,0 +1,16 @@
+apiVersion: policy.bytebase.m.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  name: example-rollout-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    parent: environments/example-ns
+    type: ROLLOUT_POLICY
+    rolloutPolicy:
+      automatic: false
+      roles:
+        - roles/projectOwner
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

@@ -1,0 +1,17 @@
+apiVersion: iam.bytebase.m.crossplane.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    crossplane.io/external-name: example-group-ns@example.com
+  name: example-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    title: Example group
+    description: Managed by Crossplane
+    members:
+      - member: users/example-ns@example.com
+        role: OWNER
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

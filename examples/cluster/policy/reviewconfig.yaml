@@ -1,0 +1,16 @@
+apiVersion: policy.bytebase.crossplane.io/v1alpha1
+kind: ReviewConfig
+metadata:
+  name: example
+spec:
+  forProvider:
+    title: Example SQL review
+    enabled: true
+    resources:
+      - environments/example
+    rules:
+      - engine: POSTGRES
+        level: ERROR
+        type: TABLE_REQUIRE_PK
+  providerConfigRef:
+    name: default

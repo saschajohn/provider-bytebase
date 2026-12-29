@@ -1,0 +1,2268 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: instances.instance.bytebase.crossplane.io
+spec:
+  group: instance.bytebase.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - bytebase
+    kind: Instance
+    listKind: InstanceList
+    plural: instances
+    singular: instance
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Instance is the Schema for the Instances API. <no value>
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: InstanceSpec defines the desired state of Instance
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  activation:
+                    description: Whether assign license for this instance or not.
+                    type: boolean
+                  dataSources:
+                    description: The connection for the instance. You can configure
+                      read-only or admin connection account here.
+                    items:
+                      properties:
+                        additionalAddresses:
+                          description: Additional addresses for MongoDB replica set.
+                            Only available for MONGODB engine.
+                          items:
+                            properties:
+                              host:
+                                description: The hostname of the additional address.
+                                type: string
+                              port:
+                                description: The port of the additional address.
+                                type: string
+                            type: object
+                          type: array
+                        authenticationDatabase:
+                          description: The database to authenticate against for MongoDB.
+                            Only available for MONGODB engine.
+                          type: string
+                        authenticationPrivateKeyPassphraseSecretRef:
+                          description: Passphrase for encrypted private key.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        authenticationPrivateKeySecretRef:
+                          description: PKCS#8 private key for authentication.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        authenticationType:
+                          description: 'Authentication type. Supported values depend
+                            on engine: COSMOSDB only supports AZURE_IAM; MSSQL supports
+                            PASSWORD, AZURE_IAM; ELASTICSEARCH supports PASSWORD,
+                            AWS_RDS_IAM; SPANNER, BIGQUERY only support GOOGLE_CLOUD_SQL_IAM;
+                            Most other engines support PASSWORD, GOOGLE_CLOUD_SQL_IAM,
+                            AWS_RDS_IAM. Default is PASSWORD.'
+                          type: string
+                        awsCredential:
+                          description: AWS IAM credential. Only valid when authentication_type
+                            is AWS_RDS_IAM.
+                          properties:
+                            accessKeyId:
+                              description: AWS access key ID.
+                              type: string
+                            externalId:
+                              description: External ID for additional security when
+                                assuming role.
+                              type: string
+                            roleArn:
+                              description: ARN of IAM role to assume for cross-account
+                                access.
+                              type: string
+                            secretAccessKeySecretRef:
+                              description: AWS secret access key.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                            sessionTokenSecretRef:
+                              description: AWS session token.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                          type: object
+                        azureCredential:
+                          description: Azure IAM credential. Only valid when authentication_type
+                            is AZURE_IAM.
+                          properties:
+                            clientId:
+                              description: Azure client ID.
+                              type: string
+                            clientSecretSecretRef:
+                              description: Azure client secret.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                            tenantId:
+                              description: Azure tenant ID.
+                              type: string
+                          type: object
+                        cloudSqlIpType:
+                          description: Cloud SQL IP type. Only available when authentication_type
+                            is GOOGLE_CLOUD_SQL_IAM. Defaults to PUBLIC.
+                          type: string
+                        database:
+                          description: The database for the instance, you can set
+                            this if the engine type is POSTGRES.
+                          type: string
+                        directConnection:
+                          description: Use direct connection to MongoDB node. Only
+                            available for MONGODB engine.
+                          type: boolean
+                        externalSecret:
+                          description: 'The external secret to get the database password.
+                            Only available when authentication_type is PASSWORD. Requires
+                            instance license. Learn more: https://docs.bytebase.com/get-started/connect/overview#secret-manager-integration'
+                          properties:
+                            awsSecretsManager:
+                              description: The AWS Secrets Manager to get the database
+                                password. Reference doc https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+                              properties:
+                                passwordKeyName:
+                                  description: The key name for the password.
+                                  type: string
+                                secretName:
+                                  description: The secret name to store the password.
+                                  type: string
+                              type: object
+                            gcpSecretManager:
+                              description: The GCP Secret Manager to get the database
+                                password. Reference doc https://cloud.google.com/secret-manager/docs
+                              properties:
+                                secretName:
+                                  description: The secret name should be like "projects/{project-id}/secrets/{secret-id}".
+                                  type: string
+                              type: object
+                            vault:
+                              description: The Valut to get the database password.
+                                Reference doc https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2
+                              properties:
+                                appRole:
+                                  description: The Vault app role to get the password.
+                                  properties:
+                                    roleIdSecretRef:
+                                      description: The app role id.
+                                      properties:
+                                        key:
+                                          description: The key to select.
+                                          type: string
+                                        name:
+                                          description: Name of the secret.
+                                          type: string
+                                        namespace:
+                                          description: Namespace of the secret.
+                                          type: string
+                                      required:
+                                      - key
+                                      - name
+                                      - namespace
+                                      type: object
+                                    secretSecretRef:
+                                      description: The secret id for the role without
+                                        ttl.
+                                      properties:
+                                        key:
+                                          description: The key to select.
+                                          type: string
+                                        name:
+                                          description: Name of the secret.
+                                          type: string
+                                        namespace:
+                                          description: Namespace of the secret.
+                                          type: string
+                                      required:
+                                      - key
+                                      - name
+                                      - namespace
+                                      type: object
+                                    secretType:
+                                      description: The secret id type, can be PLAIN
+                                        (plain text for the secret) or ENVIRONMENT
+                                        (envirionment name for the secret).
+                                      type: string
+                                  type: object
+                                engineName:
+                                  description: The name for secret engine.
+                                  type: string
+                                passwordKeyName:
+                                  description: The key name for the password.
+                                  type: string
+                                secretName:
+                                  description: The secret name in the engine to store
+                                    the password.
+                                  type: string
+                                skipVaultTlsVerification:
+                                  description: Whether to skip TLS certificate verification
+                                    when Bytebase connects to Vault.
+                                  type: boolean
+                                tokenSecretRef:
+                                  description: 'The root token without TTL. Learn
+                                    more: https://developer.hashicorp.com/vault/docs/commands/operator/generate-root'
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                                tokenType:
+                                  description: How to interpret the token field. PLAIN
+                                    (the literal token value, default), ENVIRONMENT
+                                    (the name of an environment variable on the Bytebase
+                                    server holding the token), or FILE (a path to
+                                    a file on the Bytebase server holding the token).
+                                  type: string
+                                url:
+                                  description: The Vault URL.
+                                  type: string
+                                vaultSslCertSecretRef:
+                                  description: The inline PEM client certificate for
+                                    mutual TLS authentication with Vault.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                                vaultSslKeySecretRef:
+                                  description: The inline PEM client private key for
+                                    mutual TLS authentication with Vault.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                                vaultSslcaSecretRef:
+                                  description: The inline PEM CA certificate for verifying
+                                    the Vault server.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                              type: object
+                          type: object
+                        extraConnectionParameters:
+                          additionalProperties:
+                            type: string
+                          description: Extra connection parameters as key-value pairs.
+                            Only available for MYSQL, MARIADB, OCEANBASE, POSTGRES,
+                            ORACLE, MSSQL, MONGODB.
+                          type: object
+                          x-kubernetes-map-type: granular
+                        gcpCredential:
+                          description: GCP IAM credential (service account JSON).
+                            Only valid when authentication_type is GOOGLE_CLOUD_SQL_IAM.
+                          properties:
+                            contentSecretRef:
+                              description: GCP service account JSON content.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                          type: object
+                        host:
+                          description: Host or socket for your instance, or the account
+                            name if the instance type is Snowflake. Not required for
+                            some engines like DYNAMODB.
+                          type: string
+                        id:
+                          description: The unique data source id in this instance.
+                          type: string
+                        instanceId:
+                          description: GCP instance ID. Only available for SPANNER
+                            engine.
+                          type: string
+                        masterName:
+                          description: Redis Sentinel master name. Only available
+                            for REDIS engine.
+                          type: string
+                        masterPasswordSecretRef:
+                          description: Redis Sentinel master password. Only available
+                            for REDIS engine.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        masterUsername:
+                          description: Redis Sentinel master username. Only available
+                            for REDIS engine.
+                          type: string
+                        passwordSecretRef:
+                          description: The connection user password used by Bytebase
+                            to perform DDL and DML operations.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        port:
+                          description: The port for your instance. Not required for
+                            some engines like SPANNER, BIGQUERY.
+                          type: string
+                        projectId:
+                          description: GCP project ID. Only available for SPANNER
+                            and BIGQUERY engines.
+                          type: string
+                        redisType:
+                          description: 'Redis deployment type: STANDALONE, SENTINEL,
+                            CLUSTER. Only available for REDIS engine.'
+                          type: string
+                        region:
+                          description: AWS region (e.g., us-east-1). Only available
+                            when authentication_type is AWS_RDS_IAM.
+                          type: string
+                        replicaSet:
+                          description: The replica set name for MongoDB. Only available
+                            for MONGODB engine.
+                          type: string
+                        saslConfig:
+                          description: SASL authentication configuration. Only available
+                            for HIVE engine.
+                          properties:
+                            kerberos:
+                              description: Kerberos configuration.
+                              properties:
+                                instance:
+                                  description: The instance component of the Kerberos
+                                    principal.
+                                  type: string
+                                kdcHost:
+                                  description: The hostname of the Key Distribution
+                                    Center (KDC).
+                                  type: string
+                                kdcPort:
+                                  description: The port of the Key Distribution Center
+                                    (KDC).
+                                  type: string
+                                kdcTransportProtocol:
+                                  description: The transport protocol for KDC communication
+                                    (tcp or udp).
+                                  type: string
+                                keytabSecretRef:
+                                  description: The keytab file contents for authentication
+                                    (base64 encoded).
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                                primary:
+                                  description: The primary component of the Kerberos
+                                    principal.
+                                  type: string
+                                realm:
+                                  description: The Kerberos realm.
+                                  type: string
+                              type: object
+                          type: object
+                        serviceName:
+                          description: Oracle service name. Only available for ORACLE
+                            engine.
+                          type: string
+                        sid:
+                          description: Oracle System Identifier (SID). Only available
+                            for ORACLE engine.
+                          type: string
+                        srv:
+                          description: Use DNS SRV record for MongoDB connection.
+                            Only available for MONGODB engine.
+                          type: boolean
+                        sshHost:
+                          description: SSH tunnel server hostname. Only available
+                            for MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with
+                            PASSWORD authentication.
+                          type: string
+                        sshPasswordSecretRef:
+                          description: SSH tunnel password. Only available for MYSQL,
+                            TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD
+                            authentication.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        sshPort:
+                          description: SSH tunnel server port. Only available for
+                            MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with
+                            PASSWORD authentication.
+                          type: string
+                        sshPrivateKeySecretRef:
+                          description: SSH tunnel private key. Only available for
+                            MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with
+                            PASSWORD authentication.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        sshUser:
+                          description: SSH tunnel username. Only available for MYSQL,
+                            TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD
+                            authentication.
+                          type: string
+                        sslCaPath:
+                          description: Absolute filesystem path to the CA certificate
+                            on the Bytebase server. Mutually exclusive with ssl_ca.
+                          type: string
+                        sslCertPath:
+                          description: Absolute filesystem path to the client certificate
+                            on the Bytebase server. Mutually exclusive with ssl_cert.
+                          type: string
+                        sslCertSecretRef:
+                          description: The inline PEM client certificate. Mutually
+                            exclusive with ssl_cert_path.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        sslKeyPath:
+                          description: Absolute filesystem path to the client private
+                            key on the Bytebase server. Mutually exclusive with ssl_key.
+                          type: string
+                        sslKeySecretRef:
+                          description: The inline PEM client private key. Mutually
+                            exclusive with ssl_key_path.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        sslcaSecretRef:
+                          description: The inline PEM CA certificate. Mutually exclusive
+                            with ssl_ca_path.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        type:
+                          description: The data source type. Should be ADMIN or READ_ONLY.
+                            The READ_ONLY data source requires the instance license.
+                          type: string
+                        useSsl:
+                          description: Enable SSL connection. Required to use SSL
+                            certificates.
+                          type: boolean
+                        username:
+                          description: The connection user name used by Bytebase to
+                            perform DDL and DML operations.
+                          type: string
+                        verifyTlsCertificate:
+                          description: Enable TLS certificate verification for SSL
+                            connections.
+                          type: boolean
+                        warehouseId:
+                          description: Databricks warehouse ID. Only available for
+                            DATABRICKS engine.
+                          type: string
+                      type: object
+                    type: array
+                  engine:
+                    description: 'The instance engine. Supported engines: MYSQL, POSTGRES,
+                      TIDB, SNOWFLAKE, CLICKHOUSE, MONGODB, REDIS, ORACLE, SPANNER,
+                      MSSQL, REDSHIFT, MARIADB, OCEANBASE, STARROCKS, DORIS, HIVE,
+                      ELASTICSEARCH, BIGQUERY, DYNAMODB, DATABRICKS, COCKROACHDB,
+                      COSMOSDB, TRINO, CASSANDRA.'
+                    type: string
+                  environment:
+                    description: The environment full name for the instance in environments/{environment
+                      id} format.
+                    type: string
+                  environmentRef:
+                    description: Reference to a Environment in environment to populate
+                      environment.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  environmentSelector:
+                    description: Selector for a Environment in environment to populate
+                      environment.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  externalLink:
+                    description: The external console URL managing this instance (e.g.
+                      AWS RDS console, your in-house DB instance console)
+                    type: string
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: Labels are key-value pairs that can be attached to
+                      the instance.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  listAllDatabases:
+                    description: List all databases in this instance. If false, will
+                      only list 500 databases.
+                    type: boolean
+                  parent:
+                    description: The parent project in projects/{project} format.
+                      Omit for a workspace-owned instance.
+                    type: string
+                  parentRef:
+                    description: Reference to a Project in project to populate parent.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  parentSelector:
+                    description: Selector for a Project in project to populate parent.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  syncDatabases:
+                    description: Enable sync for following databases. Default empty,
+                      means sync all schemas & databases.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  syncInterval:
+                    description: How often the instance is synced in seconds. Default
+                      0, means never sync. Require instance license to enable this
+                      feature.
+                    format: int64
+                    type: integer
+                  title:
+                    description: The instance title.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  activation:
+                    description: Whether assign license for this instance or not.
+                    type: boolean
+                  dataSources:
+                    description: The connection for the instance. You can configure
+                      read-only or admin connection account here.
+                    items:
+                      properties:
+                        additionalAddresses:
+                          description: Additional addresses for MongoDB replica set.
+                            Only available for MONGODB engine.
+                          items:
+                            properties:
+                              host:
+                                description: The hostname of the additional address.
+                                type: string
+                              port:
+                                description: The port of the additional address.
+                                type: string
+                            type: object
+                          type: array
+                        authenticationDatabase:
+                          description: The database to authenticate against for MongoDB.
+                            Only available for MONGODB engine.
+                          type: string
+                        authenticationPrivateKeyPassphraseSecretRef:
+                          description: Passphrase for encrypted private key.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        authenticationPrivateKeySecretRef:
+                          description: PKCS#8 private key for authentication.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        authenticationType:
+                          description: 'Authentication type. Supported values depend
+                            on engine: COSMOSDB only supports AZURE_IAM; MSSQL supports
+                            PASSWORD, AZURE_IAM; ELASTICSEARCH supports PASSWORD,
+                            AWS_RDS_IAM; SPANNER, BIGQUERY only support GOOGLE_CLOUD_SQL_IAM;
+                            Most other engines support PASSWORD, GOOGLE_CLOUD_SQL_IAM,
+                            AWS_RDS_IAM. Default is PASSWORD.'
+                          type: string
+                        awsCredential:
+                          description: AWS IAM credential. Only valid when authentication_type
+                            is AWS_RDS_IAM.
+                          properties:
+                            accessKeyId:
+                              description: AWS access key ID.
+                              type: string
+                            externalId:
+                              description: External ID for additional security when
+                                assuming role.
+                              type: string
+                            roleArn:
+                              description: ARN of IAM role to assume for cross-account
+                                access.
+                              type: string
+                            secretAccessKeySecretRef:
+                              description: AWS secret access key.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                            sessionTokenSecretRef:
+                              description: AWS session token.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                          required:
+                          - secretAccessKeySecretRef
+                          type: object
+                        azureCredential:
+                          description: Azure IAM credential. Only valid when authentication_type
+                            is AZURE_IAM.
+                          properties:
+                            clientId:
+                              description: Azure client ID.
+                              type: string
+                            clientSecretSecretRef:
+                              description: Azure client secret.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                            tenantId:
+                              description: Azure tenant ID.
+                              type: string
+                          required:
+                          - clientSecretSecretRef
+                          type: object
+                        cloudSqlIpType:
+                          description: Cloud SQL IP type. Only available when authentication_type
+                            is GOOGLE_CLOUD_SQL_IAM. Defaults to PUBLIC.
+                          type: string
+                        database:
+                          description: The database for the instance, you can set
+                            this if the engine type is POSTGRES.
+                          type: string
+                        directConnection:
+                          description: Use direct connection to MongoDB node. Only
+                            available for MONGODB engine.
+                          type: boolean
+                        externalSecret:
+                          description: 'The external secret to get the database password.
+                            Only available when authentication_type is PASSWORD. Requires
+                            instance license. Learn more: https://docs.bytebase.com/get-started/connect/overview#secret-manager-integration'
+                          properties:
+                            awsSecretsManager:
+                              description: The AWS Secrets Manager to get the database
+                                password. Reference doc https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+                              properties:
+                                passwordKeyName:
+                                  description: The key name for the password.
+                                  type: string
+                                secretName:
+                                  description: The secret name to store the password.
+                                  type: string
+                              type: object
+                            gcpSecretManager:
+                              description: The GCP Secret Manager to get the database
+                                password. Reference doc https://cloud.google.com/secret-manager/docs
+                              properties:
+                                secretName:
+                                  description: The secret name should be like "projects/{project-id}/secrets/{secret-id}".
+                                  type: string
+                              type: object
+                            vault:
+                              description: The Valut to get the database password.
+                                Reference doc https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2
+                              properties:
+                                appRole:
+                                  description: The Vault app role to get the password.
+                                  properties:
+                                    roleIdSecretRef:
+                                      description: The app role id.
+                                      properties:
+                                        key:
+                                          description: The key to select.
+                                          type: string
+                                        name:
+                                          description: Name of the secret.
+                                          type: string
+                                        namespace:
+                                          description: Namespace of the secret.
+                                          type: string
+                                      required:
+                                      - key
+                                      - name
+                                      - namespace
+                                      type: object
+                                    secretSecretRef:
+                                      description: The secret id for the role without
+                                        ttl.
+                                      properties:
+                                        key:
+                                          description: The key to select.
+                                          type: string
+                                        name:
+                                          description: Name of the secret.
+                                          type: string
+                                        namespace:
+                                          description: Namespace of the secret.
+                                          type: string
+                                      required:
+                                      - key
+                                      - name
+                                      - namespace
+                                      type: object
+                                    secretType:
+                                      description: The secret id type, can be PLAIN
+                                        (plain text for the secret) or ENVIRONMENT
+                                        (envirionment name for the secret).
+                                      type: string
+                                  required:
+                                  - roleIdSecretRef
+                                  - secretSecretRef
+                                  type: object
+                                engineName:
+                                  description: The name for secret engine.
+                                  type: string
+                                passwordKeyName:
+                                  description: The key name for the password.
+                                  type: string
+                                secretName:
+                                  description: The secret name in the engine to store
+                                    the password.
+                                  type: string
+                                skipVaultTlsVerification:
+                                  description: Whether to skip TLS certificate verification
+                                    when Bytebase connects to Vault.
+                                  type: boolean
+                                tokenSecretRef:
+                                  description: 'The root token without TTL. Learn
+                                    more: https://developer.hashicorp.com/vault/docs/commands/operator/generate-root'
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                                tokenType:
+                                  description: How to interpret the token field. PLAIN
+                                    (the literal token value, default), ENVIRONMENT
+                                    (the name of an environment variable on the Bytebase
+                                    server holding the token), or FILE (a path to
+                                    a file on the Bytebase server holding the token).
+                                  type: string
+                                url:
+                                  description: The Vault URL.
+                                  type: string
+                                vaultSslCertSecretRef:
+                                  description: The inline PEM client certificate for
+                                    mutual TLS authentication with Vault.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                                vaultSslKeySecretRef:
+                                  description: The inline PEM client private key for
+                                    mutual TLS authentication with Vault.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                                vaultSslcaSecretRef:
+                                  description: The inline PEM CA certificate for verifying
+                                    the Vault server.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                              type: object
+                          type: object
+                        extraConnectionParameters:
+                          additionalProperties:
+                            type: string
+                          description: Extra connection parameters as key-value pairs.
+                            Only available for MYSQL, MARIADB, OCEANBASE, POSTGRES,
+                            ORACLE, MSSQL, MONGODB.
+                          type: object
+                          x-kubernetes-map-type: granular
+                        gcpCredential:
+                          description: GCP IAM credential (service account JSON).
+                            Only valid when authentication_type is GOOGLE_CLOUD_SQL_IAM.
+                          properties:
+                            contentSecretRef:
+                              description: GCP service account JSON content.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                          required:
+                          - contentSecretRef
+                          type: object
+                        host:
+                          description: Host or socket for your instance, or the account
+                            name if the instance type is Snowflake. Not required for
+                            some engines like DYNAMODB.
+                          type: string
+                        id:
+                          description: The unique data source id in this instance.
+                          type: string
+                        instanceId:
+                          description: GCP instance ID. Only available for SPANNER
+                            engine.
+                          type: string
+                        masterName:
+                          description: Redis Sentinel master name. Only available
+                            for REDIS engine.
+                          type: string
+                        masterPasswordSecretRef:
+                          description: Redis Sentinel master password. Only available
+                            for REDIS engine.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        masterUsername:
+                          description: Redis Sentinel master username. Only available
+                            for REDIS engine.
+                          type: string
+                        passwordSecretRef:
+                          description: The connection user password used by Bytebase
+                            to perform DDL and DML operations.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        port:
+                          description: The port for your instance. Not required for
+                            some engines like SPANNER, BIGQUERY.
+                          type: string
+                        projectId:
+                          description: GCP project ID. Only available for SPANNER
+                            and BIGQUERY engines.
+                          type: string
+                        redisType:
+                          description: 'Redis deployment type: STANDALONE, SENTINEL,
+                            CLUSTER. Only available for REDIS engine.'
+                          type: string
+                        region:
+                          description: AWS region (e.g., us-east-1). Only available
+                            when authentication_type is AWS_RDS_IAM.
+                          type: string
+                        replicaSet:
+                          description: The replica set name for MongoDB. Only available
+                            for MONGODB engine.
+                          type: string
+                        saslConfig:
+                          description: SASL authentication configuration. Only available
+                            for HIVE engine.
+                          properties:
+                            kerberos:
+                              description: Kerberos configuration.
+                              properties:
+                                instance:
+                                  description: The instance component of the Kerberos
+                                    principal.
+                                  type: string
+                                kdcHost:
+                                  description: The hostname of the Key Distribution
+                                    Center (KDC).
+                                  type: string
+                                kdcPort:
+                                  description: The port of the Key Distribution Center
+                                    (KDC).
+                                  type: string
+                                kdcTransportProtocol:
+                                  description: The transport protocol for KDC communication
+                                    (tcp or udp).
+                                  type: string
+                                keytabSecretRef:
+                                  description: The keytab file contents for authentication
+                                    (base64 encoded).
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                                primary:
+                                  description: The primary component of the Kerberos
+                                    principal.
+                                  type: string
+                                realm:
+                                  description: The Kerberos realm.
+                                  type: string
+                              required:
+                              - keytabSecretRef
+                              type: object
+                          type: object
+                        serviceName:
+                          description: Oracle service name. Only available for ORACLE
+                            engine.
+                          type: string
+                        sid:
+                          description: Oracle System Identifier (SID). Only available
+                            for ORACLE engine.
+                          type: string
+                        srv:
+                          description: Use DNS SRV record for MongoDB connection.
+                            Only available for MONGODB engine.
+                          type: boolean
+                        sshHost:
+                          description: SSH tunnel server hostname. Only available
+                            for MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with
+                            PASSWORD authentication.
+                          type: string
+                        sshPasswordSecretRef:
+                          description: SSH tunnel password. Only available for MYSQL,
+                            TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD
+                            authentication.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        sshPort:
+                          description: SSH tunnel server port. Only available for
+                            MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with
+                            PASSWORD authentication.
+                          type: string
+                        sshPrivateKeySecretRef:
+                          description: SSH tunnel private key. Only available for
+                            MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with
+                            PASSWORD authentication.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        sshUser:
+                          description: SSH tunnel username. Only available for MYSQL,
+                            TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD
+                            authentication.
+                          type: string
+                        sslCaPath:
+                          description: Absolute filesystem path to the CA certificate
+                            on the Bytebase server. Mutually exclusive with ssl_ca.
+                          type: string
+                        sslCertPath:
+                          description: Absolute filesystem path to the client certificate
+                            on the Bytebase server. Mutually exclusive with ssl_cert.
+                          type: string
+                        sslCertSecretRef:
+                          description: The inline PEM client certificate. Mutually
+                            exclusive with ssl_cert_path.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        sslKeyPath:
+                          description: Absolute filesystem path to the client private
+                            key on the Bytebase server. Mutually exclusive with ssl_key.
+                          type: string
+                        sslKeySecretRef:
+                          description: The inline PEM client private key. Mutually
+                            exclusive with ssl_key_path.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        sslcaSecretRef:
+                          description: The inline PEM CA certificate. Mutually exclusive
+                            with ssl_ca_path.
+                          properties:
+                            key:
+                              description: The key to select.
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                            namespace:
+                              description: Namespace of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          - namespace
+                          type: object
+                        type:
+                          description: The data source type. Should be ADMIN or READ_ONLY.
+                            The READ_ONLY data source requires the instance license.
+                          type: string
+                        useSsl:
+                          description: Enable SSL connection. Required to use SSL
+                            certificates.
+                          type: boolean
+                        username:
+                          description: The connection user name used by Bytebase to
+                            perform DDL and DML operations.
+                          type: string
+                        verifyTlsCertificate:
+                          description: Enable TLS certificate verification for SSL
+                            connections.
+                          type: boolean
+                        warehouseId:
+                          description: Databricks warehouse ID. Only available for
+                            DATABRICKS engine.
+                          type: string
+                      type: object
+                    type: array
+                  engine:
+                    description: 'The instance engine. Supported engines: MYSQL, POSTGRES,
+                      TIDB, SNOWFLAKE, CLICKHOUSE, MONGODB, REDIS, ORACLE, SPANNER,
+                      MSSQL, REDSHIFT, MARIADB, OCEANBASE, STARROCKS, DORIS, HIVE,
+                      ELASTICSEARCH, BIGQUERY, DYNAMODB, DATABRICKS, COCKROACHDB,
+                      COSMOSDB, TRINO, CASSANDRA.'
+                    type: string
+                  environment:
+                    description: The environment full name for the instance in environments/{environment
+                      id} format.
+                    type: string
+                  environmentRef:
+                    description: Reference to a Environment in environment to populate
+                      environment.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  environmentSelector:
+                    description: Selector for a Environment in environment to populate
+                      environment.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  externalLink:
+                    description: The external console URL managing this instance (e.g.
+                      AWS RDS console, your in-house DB instance console)
+                    type: string
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: Labels are key-value pairs that can be attached to
+                      the instance.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  listAllDatabases:
+                    description: List all databases in this instance. If false, will
+                      only list 500 databases.
+                    type: boolean
+                  syncDatabases:
+                    description: Enable sync for following databases. Default empty,
+                      means sync all schemas & databases.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  syncInterval:
+                    description: How often the instance is synced in seconds. Default
+                      0, means never sync. Require instance license to enable this
+                      feature.
+                    format: int64
+                    type: integer
+                  title:
+                    description: The instance title.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.dataSources is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.dataSources)
+                || (has(self.initProvider) && has(self.initProvider.dataSources))'
+            - message: spec.forProvider.engine is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.engine)
+                || (has(self.initProvider) && has(self.initProvider.engine))'
+            - message: spec.forProvider.title is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.title)
+                || (has(self.initProvider) && has(self.initProvider.title))'
+          status:
+            description: InstanceStatus defines the observed state of Instance.
+            properties:
+              atProvider:
+                properties:
+                  activation:
+                    description: Whether assign license for this instance or not.
+                    type: boolean
+                  dataSources:
+                    description: The connection for the instance. You can configure
+                      read-only or admin connection account here.
+                    items:
+                      properties:
+                        additionalAddresses:
+                          description: Additional addresses for MongoDB replica set.
+                            Only available for MONGODB engine.
+                          items:
+                            properties:
+                              host:
+                                description: The hostname of the additional address.
+                                type: string
+                              port:
+                                description: The port of the additional address.
+                                type: string
+                            type: object
+                          type: array
+                        authenticationDatabase:
+                          description: The database to authenticate against for MongoDB.
+                            Only available for MONGODB engine.
+                          type: string
+                        authenticationType:
+                          description: 'Authentication type. Supported values depend
+                            on engine: COSMOSDB only supports AZURE_IAM; MSSQL supports
+                            PASSWORD, AZURE_IAM; ELASTICSEARCH supports PASSWORD,
+                            AWS_RDS_IAM; SPANNER, BIGQUERY only support GOOGLE_CLOUD_SQL_IAM;
+                            Most other engines support PASSWORD, GOOGLE_CLOUD_SQL_IAM,
+                            AWS_RDS_IAM. Default is PASSWORD.'
+                          type: string
+                        awsCredential:
+                          description: AWS IAM credential. Only valid when authentication_type
+                            is AWS_RDS_IAM.
+                          properties:
+                            accessKeyId:
+                              description: AWS access key ID.
+                              type: string
+                            externalId:
+                              description: External ID for additional security when
+                                assuming role.
+                              type: string
+                            roleArn:
+                              description: ARN of IAM role to assume for cross-account
+                                access.
+                              type: string
+                          type: object
+                        azureCredential:
+                          description: Azure IAM credential. Only valid when authentication_type
+                            is AZURE_IAM.
+                          properties:
+                            clientId:
+                              description: Azure client ID.
+                              type: string
+                            tenantId:
+                              description: Azure tenant ID.
+                              type: string
+                          type: object
+                        cloudSqlIpType:
+                          description: Cloud SQL IP type. Only available when authentication_type
+                            is GOOGLE_CLOUD_SQL_IAM. Defaults to PUBLIC.
+                          type: string
+                        database:
+                          description: The database for the instance, you can set
+                            this if the engine type is POSTGRES.
+                          type: string
+                        directConnection:
+                          description: Use direct connection to MongoDB node. Only
+                            available for MONGODB engine.
+                          type: boolean
+                        externalSecret:
+                          description: 'The external secret to get the database password.
+                            Only available when authentication_type is PASSWORD. Requires
+                            instance license. Learn more: https://docs.bytebase.com/get-started/connect/overview#secret-manager-integration'
+                          properties:
+                            awsSecretsManager:
+                              description: The AWS Secrets Manager to get the database
+                                password. Reference doc https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+                              properties:
+                                passwordKeyName:
+                                  description: The key name for the password.
+                                  type: string
+                                secretName:
+                                  description: The secret name to store the password.
+                                  type: string
+                              type: object
+                            gcpSecretManager:
+                              description: The GCP Secret Manager to get the database
+                                password. Reference doc https://cloud.google.com/secret-manager/docs
+                              properties:
+                                secretName:
+                                  description: The secret name should be like "projects/{project-id}/secrets/{secret-id}".
+                                  type: string
+                              type: object
+                            vault:
+                              description: The Valut to get the database password.
+                                Reference doc https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2
+                              properties:
+                                appRole:
+                                  description: The Vault app role to get the password.
+                                  properties:
+                                    secretType:
+                                      description: The secret id type, can be PLAIN
+                                        (plain text for the secret) or ENVIRONMENT
+                                        (envirionment name for the secret).
+                                      type: string
+                                  type: object
+                                engineName:
+                                  description: The name for secret engine.
+                                  type: string
+                                passwordKeyName:
+                                  description: The key name for the password.
+                                  type: string
+                                secretName:
+                                  description: The secret name in the engine to store
+                                    the password.
+                                  type: string
+                                skipVaultTlsVerification:
+                                  description: Whether to skip TLS certificate verification
+                                    when Bytebase connects to Vault.
+                                  type: boolean
+                                tokenType:
+                                  description: How to interpret the token field. PLAIN
+                                    (the literal token value, default), ENVIRONMENT
+                                    (the name of an environment variable on the Bytebase
+                                    server holding the token), or FILE (a path to
+                                    a file on the Bytebase server holding the token).
+                                  type: string
+                                url:
+                                  description: The Vault URL.
+                                  type: string
+                              type: object
+                          type: object
+                        extraConnectionParameters:
+                          additionalProperties:
+                            type: string
+                          description: Extra connection parameters as key-value pairs.
+                            Only available for MYSQL, MARIADB, OCEANBASE, POSTGRES,
+                            ORACLE, MSSQL, MONGODB.
+                          type: object
+                          x-kubernetes-map-type: granular
+                        gcpCredential:
+                          description: GCP IAM credential (service account JSON).
+                            Only valid when authentication_type is GOOGLE_CLOUD_SQL_IAM.
+                          properties:
+                            contentSecretRef:
+                              description: GCP service account JSON content.
+                              properties:
+                                key:
+                                  description: The key to select.
+                                  type: string
+                                name:
+                                  description: Name of the secret.
+                                  type: string
+                                namespace:
+                                  description: Namespace of the secret.
+                                  type: string
+                              required:
+                              - key
+                              - name
+                              - namespace
+                              type: object
+                          type: object
+                        host:
+                          description: Host or socket for your instance, or the account
+                            name if the instance type is Snowflake. Not required for
+                            some engines like DYNAMODB.
+                          type: string
+                        id:
+                          description: The unique data source id in this instance.
+                          type: string
+                        instanceId:
+                          description: GCP instance ID. Only available for SPANNER
+                            engine.
+                          type: string
+                        masterName:
+                          description: Redis Sentinel master name. Only available
+                            for REDIS engine.
+                          type: string
+                        masterUsername:
+                          description: Redis Sentinel master username. Only available
+                            for REDIS engine.
+                          type: string
+                        port:
+                          description: The port for your instance. Not required for
+                            some engines like SPANNER, BIGQUERY.
+                          type: string
+                        projectId:
+                          description: GCP project ID. Only available for SPANNER
+                            and BIGQUERY engines.
+                          type: string
+                        redisType:
+                          description: 'Redis deployment type: STANDALONE, SENTINEL,
+                            CLUSTER. Only available for REDIS engine.'
+                          type: string
+                        region:
+                          description: AWS region (e.g., us-east-1). Only available
+                            when authentication_type is AWS_RDS_IAM.
+                          type: string
+                        replicaSet:
+                          description: The replica set name for MongoDB. Only available
+                            for MONGODB engine.
+                          type: string
+                        saslConfig:
+                          description: SASL authentication configuration. Only available
+                            for HIVE engine.
+                          properties:
+                            kerberos:
+                              description: Kerberos configuration.
+                              properties:
+                                instance:
+                                  description: The instance component of the Kerberos
+                                    principal.
+                                  type: string
+                                kdcHost:
+                                  description: The hostname of the Key Distribution
+                                    Center (KDC).
+                                  type: string
+                                kdcPort:
+                                  description: The port of the Key Distribution Center
+                                    (KDC).
+                                  type: string
+                                kdcTransportProtocol:
+                                  description: The transport protocol for KDC communication
+                                    (tcp or udp).
+                                  type: string
+                                primary:
+                                  description: The primary component of the Kerberos
+                                    principal.
+                                  type: string
+                                realm:
+                                  description: The Kerberos realm.
+                                  type: string
+                              type: object
+                          type: object
+                        serviceName:
+                          description: Oracle service name. Only available for ORACLE
+                            engine.
+                          type: string
+                        sid:
+                          description: Oracle System Identifier (SID). Only available
+                            for ORACLE engine.
+                          type: string
+                        srv:
+                          description: Use DNS SRV record for MongoDB connection.
+                            Only available for MONGODB engine.
+                          type: boolean
+                        sshHost:
+                          description: SSH tunnel server hostname. Only available
+                            for MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with
+                            PASSWORD authentication.
+                          type: string
+                        sshPort:
+                          description: SSH tunnel server port. Only available for
+                            MYSQL, TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with
+                            PASSWORD authentication.
+                          type: string
+                        sshUser:
+                          description: SSH tunnel username. Only available for MYSQL,
+                            TIDB, MARIADB, OCEANBASE, POSTGRES, REDIS with PASSWORD
+                            authentication.
+                          type: string
+                        sslCaPath:
+                          description: Absolute filesystem path to the CA certificate
+                            on the Bytebase server. Mutually exclusive with ssl_ca.
+                          type: string
+                        sslCaPathSet:
+                          description: Whether a CA certificate path has been configured.
+                          type: boolean
+                        sslCaSet:
+                          description: Whether an inline CA certificate has been configured.
+                          type: boolean
+                        sslCertPath:
+                          description: Absolute filesystem path to the client certificate
+                            on the Bytebase server. Mutually exclusive with ssl_cert.
+                          type: string
+                        sslCertPathSet:
+                          description: Whether a client certificate path has been
+                            configured.
+                          type: boolean
+                        sslCertSet:
+                          description: Whether an inline client certificate has been
+                            configured.
+                          type: boolean
+                        sslKeyPath:
+                          description: Absolute filesystem path to the client private
+                            key on the Bytebase server. Mutually exclusive with ssl_key.
+                          type: string
+                        sslKeyPathSet:
+                          description: Whether a client private key path has been
+                            configured.
+                          type: boolean
+                        sslKeySet:
+                          description: Whether an inline client private key has been
+                            configured.
+                          type: boolean
+                        type:
+                          description: The data source type. Should be ADMIN or READ_ONLY.
+                            The READ_ONLY data source requires the instance license.
+                          type: string
+                        useSsl:
+                          description: Enable SSL connection. Required to use SSL
+                            certificates.
+                          type: boolean
+                        username:
+                          description: The connection user name used by Bytebase to
+                            perform DDL and DML operations.
+                          type: string
+                        verifyTlsCertificate:
+                          description: Enable TLS certificate verification for SSL
+                            connections.
+                          type: boolean
+                        warehouseId:
+                          description: Databricks warehouse ID. Only available for
+                            DATABRICKS engine.
+                          type: string
+                      type: object
+                    type: array
+                  databases:
+                    description: The databases full name in the resource.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  engine:
+                    description: 'The instance engine. Supported engines: MYSQL, POSTGRES,
+                      TIDB, SNOWFLAKE, CLICKHOUSE, MONGODB, REDIS, ORACLE, SPANNER,
+                      MSSQL, REDSHIFT, MARIADB, OCEANBASE, STARROCKS, DORIS, HIVE,
+                      ELASTICSEARCH, BIGQUERY, DYNAMODB, DATABRICKS, COCKROACHDB,
+                      COSMOSDB, TRINO, CASSANDRA.'
+                    type: string
+                  engineVersion:
+                    description: The engine version.
+                    type: string
+                  environment:
+                    description: The environment full name for the instance in environments/{environment
+                      id} format.
+                    type: string
+                  externalLink:
+                    description: The external console URL managing this instance (e.g.
+                      AWS RDS console, your in-house DB instance console)
+                    type: string
+                  id:
+                    type: string
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: Labels are key-value pairs that can be attached to
+                      the instance.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  lastSyncTime:
+                    description: The last time the instance was synced.
+                    type: string
+                  listAllDatabases:
+                    description: List all databases in this instance. If false, will
+                      only list 500 databases.
+                    type: boolean
+                  name:
+                    description: The instance full name in instances/{resource id}
+                      or projects/{project}/instances/{resource id} format.
+                    type: string
+                  parent:
+                    description: The parent project in projects/{project} format.
+                      Omit for a workspace-owned instance.
+                    type: string
+                  roles:
+                    description: Database roles available in this instance.
+                    items:
+                      properties:
+                        attribute:
+                          description: The role attribute.
+                          type: string
+                        connectionLimit:
+                          description: The connection count limit for this role.
+                          format: int64
+                          type: integer
+                        name:
+                          description: The instance role full name.
+                          type: string
+                        roleName:
+                          description: The role name.
+                          type: string
+                        validUntil:
+                          description: The expiration for the role's password.
+                          type: string
+                      type: object
+                    type: array
+                  state:
+                    description: The lifecycle state of the instance.
+                    type: string
+                  syncDatabases:
+                    description: Enable sync for following databases. Default empty,
+                      means sync all schemas & databases.
+                    items:
+                      type: string
+                    type: array
+                    x-kubernetes-list-type: set
+                  syncInterval:
+                    description: How often the instance is synced in seconds. Default
+                      0, means never sync. Require instance license to enable this
+                      feature.
+                    format: int64
+                    type: integer
+                  title:
+                    description: The instance title.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

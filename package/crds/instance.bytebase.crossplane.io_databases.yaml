@@ -1,0 +1,1045 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: databases.instance.bytebase.crossplane.io
+spec:
+  group: instance.bytebase.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - bytebase
+    kind: Database
+    listKind: DatabaseList
+    plural: databases
+    singular: database
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Database is the Schema for the Databases API. <no value>
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: DatabaseSpec defines the desired state of Database
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  catalog:
+                    description: The databases catalog.
+                    properties:
+                      schemas:
+                        items:
+                          properties:
+                            name:
+                              type: string
+                            tables:
+                              items:
+                                properties:
+                                  columns:
+                                    items:
+                                      properties:
+                                        classification:
+                                          description: The classification id
+                                          type: string
+                                        name:
+                                          type: string
+                                        semanticType:
+                                          description: The semantic type id
+                                          type: string
+                                      type: object
+                                    type: array
+                                  name:
+                                    type: string
+                                  objectSchemaJson:
+                                    description: JSON-encoded ObjectSchema for document-oriented
+                                      databases (e.g. OpenSearch, Elasticsearch).
+                                      Mutually exclusive with `columns` on the same
+                                      table. The JSON must match the v1.ObjectSchema
+                                      proto shape; see the Bytebase API docs.
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        type: array
+                    type: object
+                  environment:
+                    description: The database environment, will follow the instance
+                      environment by default
+                    type: string
+                  environmentRef:
+                    description: Reference to a Environment in environment to populate
+                      environment.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  environmentSelector:
+                    description: Selector for a Environment in environment to populate
+                      environment.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: The deployment and policy control labels.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  name:
+                    description: The database full name in instances/{instance}/databases/{database}
+                      format
+                    type: string
+                  project:
+                    description: The project full name for the database in projects/{project}
+                      format.
+                    type: string
+                  projectRef:
+                    description: Reference to a Project in project to populate project.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  projectSelector:
+                    description: Selector for a Project in project to populate project.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  catalog:
+                    description: The databases catalog.
+                    properties:
+                      schemas:
+                        items:
+                          properties:
+                            name:
+                              type: string
+                            tables:
+                              items:
+                                properties:
+                                  columns:
+                                    items:
+                                      properties:
+                                        classification:
+                                          description: The classification id
+                                          type: string
+                                        name:
+                                          type: string
+                                        semanticType:
+                                          description: The semantic type id
+                                          type: string
+                                      type: object
+                                    type: array
+                                  name:
+                                    type: string
+                                  objectSchemaJson:
+                                    description: JSON-encoded ObjectSchema for document-oriented
+                                      databases (e.g. OpenSearch, Elasticsearch).
+                                      Mutually exclusive with `columns` on the same
+                                      table. The JSON must match the v1.ObjectSchema
+                                      proto shape; see the Bytebase API docs.
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        type: array
+                    type: object
+                  environment:
+                    description: The database environment, will follow the instance
+                      environment by default
+                    type: string
+                  environmentRef:
+                    description: Reference to a Environment in environment to populate
+                      environment.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  environmentSelector:
+                    description: Selector for a Environment in environment to populate
+                      environment.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: The deployment and policy control labels.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  name:
+                    description: The database full name in instances/{instance}/databases/{database}
+                      format
+                    type: string
+                  project:
+                    description: The project full name for the database in projects/{project}
+                      format.
+                    type: string
+                  projectRef:
+                    description: Reference to a Project in project to populate project.
+                    properties:
+                      name:
+                        description: Name of the referenced object.
+                        type: string
+                      policy:
+                        description: Policies for referencing.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    required:
+                    - name
+                    type: object
+                  projectSelector:
+                    description: Selector for a Project in project to populate project.
+                    properties:
+                      matchControllerRef:
+                        description: |-
+                          MatchControllerRef ensures an object with the same controller reference
+                          as the selecting object is selected.
+                        type: boolean
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: MatchLabels ensures an object with matching labels
+                          is selected.
+                        type: object
+                      policy:
+                        description: Policies for selection.
+                        properties:
+                          resolution:
+                            default: Required
+                            description: |-
+                              Resolution specifies whether resolution of this reference is required.
+                              The default is 'Required', which means the reconcile will fail if the
+                              reference cannot be resolved. 'Optional' means this reference will be
+                              a no-op if it cannot be resolved.
+                            enum:
+                            - Required
+                            - Optional
+                            type: string
+                          resolve:
+                            description: |-
+                              Resolve specifies when this reference should be resolved. The default
+                              is 'IfNotPresent', which will attempt to resolve the reference only when
+                              the corresponding field is not present. Use 'Always' to resolve the
+                              reference on every reconcile.
+                            enum:
+                            - Always
+                            - IfNotPresent
+                            type: string
+                        type: object
+                    type: object
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: DatabaseStatus defines the observed state of Database.
+            properties:
+              atProvider:
+                properties:
+                  backupAvailable:
+                    description: Whether the database is available for DML prior backup.
+                    type: boolean
+                  catalog:
+                    description: The databases catalog.
+                    properties:
+                      schemas:
+                        items:
+                          properties:
+                            name:
+                              type: string
+                            tables:
+                              items:
+                                properties:
+                                  columns:
+                                    items:
+                                      properties:
+                                        classification:
+                                          description: The classification id
+                                          type: string
+                                        name:
+                                          type: string
+                                        semanticType:
+                                          description: The semantic type id
+                                          type: string
+                                      type: object
+                                    type: array
+                                  name:
+                                    type: string
+                                  objectSchemaJson:
+                                    description: JSON-encoded ObjectSchema for document-oriented
+                                      databases (e.g. OpenSearch, Elasticsearch).
+                                      Mutually exclusive with `columns` on the same
+                                      table. The JSON must match the v1.ObjectSchema
+                                      proto shape; see the Bytebase API docs.
+                                    type: string
+                                type: object
+                              type: array
+                          type: object
+                        type: array
+                    type: object
+                  effectiveEnvironment:
+                    description: The effective environment based on environment tag
+                      above and environment tag on the instance.
+                    type: string
+                  environment:
+                    description: The database environment, will follow the instance
+                      environment by default
+                    type: string
+                  id:
+                    type: string
+                  instanceResource:
+                    description: The instance resource.
+                    items:
+                      properties:
+                        activation:
+                          description: Whether the instance is activated.
+                          type: boolean
+                        dataSources:
+                          items:
+                            properties:
+                              additionalAddresses:
+                                description: Additional addresses for MongoDB replica
+                                  set.
+                                items:
+                                  properties:
+                                    host:
+                                      type: string
+                                    port:
+                                      type: string
+                                  type: object
+                                type: array
+                              authenticationDatabase:
+                                description: The database to authenticate against
+                                  for MongoDB.
+                                type: string
+                              authenticationType:
+                                description: 'Authentication type: PASSWORD, GOOGLE_CLOUD_SQL_IAM,
+                                  AWS_RDS_IAM, AZURE_IAM.'
+                                type: string
+                              awsCredential:
+                                description: AWS IAM credential.
+                                items:
+                                  properties:
+                                    accessKeyId:
+                                      type: string
+                                    externalId:
+                                      type: string
+                                    roleArn:
+                                      type: string
+                                  type: object
+                                type: array
+                              azureCredential:
+                                description: Azure IAM credential.
+                                items:
+                                  properties:
+                                    clientId:
+                                      type: string
+                                    tenantId:
+                                      type: string
+                                  type: object
+                                type: array
+                              cloudSqlIpType:
+                                description: Cloud SQL IP type.
+                                type: string
+                              database:
+                                description: The database for the instance, you can
+                                  set this if the engine type is POSTGRES.
+                                type: string
+                              directConnection:
+                                description: Use direct connection to MongoDB node.
+                                type: boolean
+                              externalSecret:
+                                description: 'The external secret to get the database
+                                  password. Learn more: https://docs.bytebase.com/get-started/connect/overview#secret-manager-integration'
+                                items:
+                                  properties:
+                                    awsSecretsManager:
+                                      description: The AWS Secrets Manager to get
+                                        the database password. Reference doc https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html
+                                      items:
+                                        properties:
+                                          passwordKeyName:
+                                            description: The key name for the password.
+                                            type: string
+                                          secretName:
+                                            description: The secret name to store
+                                              the password.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    gcpSecretManager:
+                                      description: The GCP Secret Manager to get the
+                                        database password. Reference doc https://cloud.google.com/secret-manager/docs
+                                      items:
+                                        properties:
+                                          secretName:
+                                            description: The secret name should be
+                                              like "projects/{project-id}/secrets/{secret-id}".
+                                            type: string
+                                        type: object
+                                      type: array
+                                    vault:
+                                      description: The Valut to get the database password.
+                                        Reference doc https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2
+                                      items:
+                                        properties:
+                                          appRole:
+                                            description: The Vault app role to get
+                                              the password.
+                                            items:
+                                              properties:
+                                                secretType:
+                                                  description: The secret id type,
+                                                    can be PLAIN (plain text for the
+                                                    secret) or ENVIRONMENT (envirionment
+                                                    name for the secret).
+                                                  type: string
+                                              type: object
+                                            type: array
+                                          engineName:
+                                            description: The name for secret engine.
+                                            type: string
+                                          passwordKeyName:
+                                            description: The key name for the password.
+                                            type: string
+                                          secretName:
+                                            description: The secret name in the engine
+                                              to store the password.
+                                            type: string
+                                          skipVaultTlsVerification:
+                                            description: Whether to skip TLS certificate
+                                              verification when Bytebase connects
+                                              to Vault.
+                                            type: boolean
+                                          tokenType:
+                                            description: How to interpret the token
+                                              field. PLAIN (the literal token value,
+                                              default), ENVIRONMENT (the name of an
+                                              environment variable on the Bytebase
+                                              server holding the token), or FILE (a
+                                              path to a file on the Bytebase server
+                                              holding the token).
+                                            type: string
+                                          url:
+                                            description: The Vault URL.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              extraConnectionParameters:
+                                additionalProperties:
+                                  type: string
+                                description: Extra connection parameters as key-value
+                                  pairs.
+                                type: object
+                                x-kubernetes-map-type: granular
+                              gcpCredential:
+                                description: GCP IAM credential (service account JSON).
+                                items:
+                                  type: object
+                                type: array
+                              host:
+                                description: Host or socket for your instance, or
+                                  the account name if the instance type is Snowflake.
+                                type: string
+                              id:
+                                description: The unique data source id in this instance.
+                                type: string
+                              instanceId:
+                                description: GCP instance ID.
+                                type: string
+                              masterName:
+                                description: Redis Sentinel master name.
+                                type: string
+                              masterUsername:
+                                description: Redis Sentinel master username.
+                                type: string
+                              port:
+                                description: The port for your instance.
+                                type: string
+                              projectId:
+                                description: GCP project ID.
+                                type: string
+                              redisType:
+                                description: 'Redis deployment type: STANDALONE, SENTINEL,
+                                  CLUSTER.'
+                                type: string
+                              region:
+                                description: AWS region for IAM auth.
+                                type: string
+                              replicaSet:
+                                description: The replica set name for MongoDB.
+                                type: string
+                              saslConfig:
+                                description: SASL authentication configuration for
+                                  HIVE.
+                                items:
+                                  properties:
+                                    kerberos:
+                                      items:
+                                        properties:
+                                          instance:
+                                            type: string
+                                          kdcHost:
+                                            type: string
+                                          kdcPort:
+                                            type: string
+                                          kdcTransportProtocol:
+                                            type: string
+                                          primary:
+                                            type: string
+                                          realm:
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              serviceName:
+                                description: Oracle service name.
+                                type: string
+                              sid:
+                                description: Oracle System Identifier (SID).
+                                type: string
+                              srv:
+                                description: Use DNS SRV record for MongoDB connection.
+                                type: boolean
+                              sshHost:
+                                description: SSH tunnel server hostname.
+                                type: string
+                              sshPort:
+                                description: SSH tunnel server port.
+                                type: string
+                              sshUser:
+                                description: SSH tunnel username.
+                                type: string
+                              sslCaPath:
+                                description: Filesystem path to the CA certificate
+                                  on the Bytebase server.
+                                type: string
+                              sslCaPathSet:
+                                description: Whether a CA certificate path has been
+                                  configured.
+                                type: boolean
+                              sslCaSet:
+                                description: Whether an inline CA certificate has
+                                  been configured.
+                                type: boolean
+                              sslCertPath:
+                                description: Filesystem path to the client certificate
+                                  on the Bytebase server.
+                                type: string
+                              sslCertPathSet:
+                                description: Whether a client certificate path has
+                                  been configured.
+                                type: boolean
+                              sslCertSet:
+                                description: Whether an inline client certificate
+                                  has been configured.
+                                type: boolean
+                              sslKeyPath:
+                                description: Filesystem path to the client private
+                                  key on the Bytebase server.
+                                type: string
+                              sslKeyPathSet:
+                                description: Whether a client private key path has
+                                  been configured.
+                                type: boolean
+                              sslKeySet:
+                                description: Whether an inline client private key
+                                  has been configured.
+                                type: boolean
+                              type:
+                                description: The data source type. Should be ADMIN
+                                  or READ_ONLY.
+                                type: string
+                              useSsl:
+                                description: Enable SSL connection.
+                                type: boolean
+                              username:
+                                description: The connection user name used by Bytebase
+                                  to perform DDL and DML operations.
+                                type: string
+                              verifyTlsCertificate:
+                                description: Enable TLS certificate verification for
+                                  SSL connections.
+                                type: boolean
+                              warehouseId:
+                                description: Databricks warehouse ID.
+                                type: string
+                            type: object
+                          type: array
+                        engine:
+                          description: The instance engine.
+                          type: string
+                        engineVersion:
+                          description: The instance engine version.
+                          type: string
+                        environment:
+                          description: The instance environment.
+                          type: string
+                        name:
+                          description: The instance full name.
+                          type: string
+                        title:
+                          description: The instance title.
+                          type: string
+                      type: object
+                    type: array
+                  labels:
+                    additionalProperties:
+                      type: string
+                    description: The deployment and policy control labels.
+                    type: object
+                    x-kubernetes-map-type: granular
+                  name:
+                    description: The database full name in instances/{instance}/databases/{database}
+                      format
+                    type: string
+                  project:
+                    description: The project full name for the database in projects/{project}
+                      format.
+                    type: string
+                  release:
+                    description: The release that was last applied to this database.
+                    type: string
+                  state:
+                    description: The existence of a database.
+                    type: string
+                  successfulSyncTime:
+                    description: The latest synchronization time.
+                    type: string
+                  syncError:
+                    description: The error message if sync failed.
+                    type: string
+                  syncStatus:
+                    description: The sync status of the database.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

@@ -1,0 +1,14 @@
+apiVersion: iam.bytebase.m.crossplane.io/v1alpha1
+kind: Role
+metadata:
+  name: example-reader-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    title: Example reader
+    description: Can view projects
+    permissions:
+      - bb.projects.get
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

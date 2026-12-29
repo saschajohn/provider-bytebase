@@ -1,0 +1,12 @@
+apiVersion: environment.bytebase.m.crossplane.io/v1alpha1
+kind: Environment
+metadata:
+  name: example-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    title: Example
+    protected: false
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

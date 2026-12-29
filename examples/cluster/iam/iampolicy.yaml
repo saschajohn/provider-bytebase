@@ -1,0 +1,15 @@
+apiVersion: iam.bytebase.crossplane.io/v1alpha1
+kind: IAMPolicy
+metadata:
+  name: example
+spec:
+  forProvider:
+    # The policy is authoritative: it replaces all bindings of the project.
+    parent: projects/example
+    bindings:
+      owners:
+        role: roles/projectOwner
+        members:
+          - user:example@example.com
+  providerConfigRef:
+    name: default

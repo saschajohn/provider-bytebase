@@ -1,0 +1,9 @@
+apiVersion: workspace.bytebase.crossplane.io/v1alpha1
+kind: Workspace
+metadata:
+  name: default
+spec:
+  forProvider:
+    title: Example
+  providerConfigRef:
+    name: default

@@ -1,0 +1,18 @@
+[
+  "bytebase_database",
+  "bytebase_database_group",
+  "bytebase_environment",
+  "bytebase_group",
+  "bytebase_iam_policy",
+  "bytebase_idp",
+  "bytebase_instance",
+  "bytebase_policy",
+  "bytebase_project",
+  "bytebase_review_config",
+  "bytebase_role",
+  "bytebase_service_account",
+  "bytebase_setting",
+  "bytebase_user",
+  "bytebase_workload_identity",
+  "bytebase_workspace"
+]

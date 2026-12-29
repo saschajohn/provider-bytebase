@@ -1,0 +1,10 @@
+apiVersion: environment.bytebase.crossplane.io/v1alpha1
+kind: Environment
+metadata:
+  name: example
+spec:
+  forProvider:
+    title: Example
+    protected: false
+  providerConfigRef:
+    name: default

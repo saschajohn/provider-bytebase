@@ -1,0 +1,12 @@
+apiVersion: project.bytebase.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  name: example
+spec:
+  forProvider:
+    title: Example
+    enforceIssueTitle: true
+    labels:
+      team: platform
+  providerConfigRef:
+    name: default

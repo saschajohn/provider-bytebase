@@ -1,0 +1,14 @@
+apiVersion: project.bytebase.m.crossplane.io/v1alpha1
+kind: Project
+metadata:
+  name: example-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    title: Example
+    enforceIssueTitle: true
+    labels:
+      team: platform
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

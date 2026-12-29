@@ -1,0 +1,11 @@
+apiVersion: workspace.bytebase.m.crossplane.io/v1alpha1
+kind: Workspace
+metadata:
+  name: default
+  namespace: crossplane-system
+spec:
+  forProvider:
+    title: Example
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

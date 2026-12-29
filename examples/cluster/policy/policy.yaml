@@ -1,0 +1,14 @@
+apiVersion: policy.bytebase.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  name: example-rollout
+spec:
+  forProvider:
+    parent: environments/example
+    type: ROLLOUT_POLICY
+    rolloutPolicy:
+      automatic: false
+      roles:
+        - roles/projectOwner
+  providerConfigRef:
+    name: default

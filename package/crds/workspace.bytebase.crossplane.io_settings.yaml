@@ -1,0 +1,2538 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.23.0
+  name: settings.workspace.bytebase.crossplane.io
+spec:
+  group: workspace.bytebase.crossplane.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - bytebase
+    kind: Setting
+    listKind: SettingList
+    plural: settings
+    singular: setting
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Setting is the Schema for the Settings API. <no value>
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: SettingSpec defines the desired state of Setting
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  ai:
+                    description: The AI workspace setting. Omitted fields are not
+                      changed. AI provider settings are managed by the server in SaaS
+                      mode. To disable AI SQL review, set sql_review_enabled to false
+                      and apply before removal. On self-hosted instances, set enabled
+                      to false and apply to disable general AI.
+                    properties:
+                      apiKeySecretRef:
+                        description: The AI API key. Omit to preserve the existing
+                          key. Cannot be changed in SaaS mode.
+                        properties:
+                          key:
+                            description: The key to select.
+                            type: string
+                          name:
+                            description: Name of the secret.
+                            type: string
+                          namespace:
+                            description: Namespace of the secret.
+                            type: string
+                        required:
+                        - key
+                        - name
+                        - namespace
+                        type: object
+                      enabled:
+                        description: Whether AI features are enabled. Cannot be changed
+                          in SaaS mode.
+                        type: boolean
+                      endpoint:
+                        description: The AI API endpoint. Required when AI is enabled.
+                          Cannot be changed in SaaS mode.
+                        type: string
+                      model:
+                        description: The AI model. Required when AI is enabled. Cannot
+                          be changed in SaaS mode.
+                        type: string
+                      provider:
+                        description: AI provider. Cannot be changed in SaaS mode.
+                        type: string
+                      sqlReviewEnabled:
+                        description: Whether AI SQL review is enabled. Enabling it
+                          requires a Bytebase plan that includes AI SQL review. This
+                          does not change whether general AI features are enabled.
+                          In SaaS mode, configure only this field.
+                        type: boolean
+                    type: object
+                  appIm:
+                    description: 'The APP_IM workspace setting. Configures Slack/Feishu/Wecom/Lark/DingTalk/Teams
+                      integrations. All credential and identifier fields are write-only
+                      — the server returns empty payloads on GET, so values cannot
+                      round-trip through state. This resource owns all six integrations:
+                      omitted blocks disable those integrations, and destroying the
+                      resource disables all integrations.'
+                    properties:
+                      dingtalk:
+                        description: DingTalk integration.
+                        properties:
+                          clientIdSecretRef:
+                            description: The DingTalk client id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          clientSecretSecretRef:
+                            description: The DingTalk client secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          robotCodeSecretRef:
+                            description: The DingTalk robot code.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      feishu:
+                        description: Feishu integration.
+                        properties:
+                          appIdSecretRef:
+                            description: The Feishu app id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          appSecretSecretRef:
+                            description: The Feishu app secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      lark:
+                        description: Lark integration.
+                        properties:
+                          appIdSecretRef:
+                            description: The Lark app id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          appSecretSecretRef:
+                            description: The Lark app secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      slack:
+                        description: Slack integration.
+                        properties:
+                          tokenSecretRef:
+                            description: The Slack bot token.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      teams:
+                        description: Microsoft Teams integration.
+                        properties:
+                          clientIdSecretRef:
+                            description: The Teams client id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          clientSecretSecretRef:
+                            description: The Teams client secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          tenantIdSecretRef:
+                            description: The Teams tenant id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      wecom:
+                        description: WeCom integration.
+                        properties:
+                          agentIdSecretRef:
+                            description: The WeCom agent id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          corpIdSecretRef:
+                            description: The WeCom corp id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          secretSecretRef:
+                            description: The WeCom secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                    type: object
+                  approvalFlow:
+                    description: Configure risk level and approval flow for different
+                      tasks. Require ENTERPRISE subscription.
+                    items:
+                      properties:
+                        rules:
+                          description: Rules are evaluated in order, first matching
+                            rule applies.
+                          items:
+                            properties:
+                              condition:
+                                description: The condition that is associated with
+                                  the rule. Check the proto message https://github.com/bytebase/bytebase/blob/release/3.17.0/proto/v1/v1/setting_service.proto#L291
+                                  for details.
+                                type: string
+                              flow:
+                                items:
+                                  properties:
+                                    description:
+                                      type: string
+                                    roles:
+                                      description: The role require to review in this
+                                        step
+                                      items:
+                                        type: string
+                                      type: array
+                                    title:
+                                      type: string
+                                  type: object
+                                type: array
+                              source:
+                                description: The source for this rule can be CHANGE_DATABASE,
+                                  CREATE_DATABASE, REQUEST_ROLE, or REQUEST_ACCESS.
+                                  If the source is not set, the condition must only
+                                  contain "resource.project_id" or "true", and the
+                                  rule will serve as a fallback without a specific
+                                  source.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  classification:
+                    description: Classification for data masking. Require ENTERPRISE
+                      subscription.
+                    properties:
+                      classifications:
+                        items:
+                          properties:
+                            id:
+                              description: The classification unique id, must in {number}-{number}
+                                format.
+                              type: string
+                            level:
+                              description: The classification sensitivity level. Maps
+                                to Level.level.
+                              format: int64
+                              type: integer
+                            title:
+                              description: The classification title.
+                              type: string
+                          type: object
+                        type: array
+                      id:
+                        description: The classification unique uuid.
+                        type: string
+                      levels:
+                        items:
+                          properties:
+                            level:
+                              description: The numeric level for ordering. Higher
+                                means more sensitive.
+                              format: int64
+                              type: integer
+                            title:
+                              description: The classification level title.
+                              type: string
+                          type: object
+                        type: array
+                      title:
+                        description: The classification title. Optional.
+                        type: string
+                    type: object
+                  environmentSetting:
+                    description: The environment
+                    items:
+                      properties:
+                        environment:
+                          items:
+                            properties:
+                              color:
+                                description: The environment color.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                              id:
+                                description: The environment unique id.
+                                type: string
+                              protected:
+                                description: The environment is protected or not.
+                                type: boolean
+                              title:
+                                description: The environment display name.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  export:
+                    description: The workspace SharePoint export application. Requires
+                      the SharePoint export license feature and a self-hosted server.
+                      Omitted fields preserve server values. Configure an empty export
+                      {} block to clear the application and its secret. Destroying
+                      the resource preserves these shared credentials.
+                    properties:
+                      sharepoint:
+                        description: The Microsoft Entra application used to upload
+                          exports to SharePoint.
+                        properties:
+                          clientId:
+                            description: The Microsoft Entra application ID. Omit
+                              to preserve the current value.
+                            type: string
+                          clientSecretSecretRef:
+                            description: The application secret. Set client_secret_version
+                              to a positive integer and increment it whenever this
+                              value changes. Omit both to preserve the stored secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          clientSecretVersion:
+                            description: Local rotation marker, not a server version.
+                              Set to at least 1 with client_secret and increment to
+                              rotate it. Unrelated updates never resend an unchanged
+                              secret.
+                            format: int64
+                            type: integer
+                          tenantId:
+                            description: The Microsoft Entra tenant ID. Omit to preserve
+                              the current value.
+                            type: string
+                        type: object
+                    type: object
+                  mcp:
+                    description: The MCP workspace setting.
+                    properties:
+                      capability:
+                        description: 'The workspace MCP capability ceiling: DISABLED,
+                          READ_ONLY, or READ_WRITE. MCP sessions remain bounded by
+                          the connected user''s permissions.'
+                        type: string
+                    type: object
+                  name:
+                    description: The setting name in settings/{name} format. Supports
+                      "WORKSPACE_APPROVAL", "WORKSPACE_PROFILE", "DATA_CLASSIFICATION",
+                      "SEMANTIC_TYPES", "ENVIRONMENT", "APP_IM", "AI", "MCP", and
+                      "EXPORT".
+                    type: string
+                  semanticTypes:
+                    description: Semantic types for data masking. Require ENTERPRISE
+                      subscription.
+                    items:
+                      properties:
+                        algorithm:
+                          description: Optional legacy fallback. Configure algorithms
+                            on global masking rules for new policies.
+                          properties:
+                            fullMask:
+                              description: Replace the entire value.
+                              properties:
+                                substitution:
+                                  description: Replacement string, at most 16 bytes.
+                                  type: string
+                              type: object
+                            innerOuterMask:
+                              description: Mask the inner or outer part of the value.
+                              properties:
+                                prefixLen:
+                                  description: Length of the prefix.
+                                  format: int64
+                                  type: integer
+                                substitution:
+                                  description: Replacement for the masked substring.
+                                  type: string
+                                suffixLen:
+                                  description: Length of the suffix.
+                                  format: int64
+                                  type: integer
+                                type:
+                                  description: INNER or OUTER.
+                                  type: string
+                              type: object
+                            md5Mask:
+                              description: Legacy MD5 masking. Prefer sha256_mask
+                                for new rules.
+                              properties:
+                                saltSecretRef:
+                                  description: Legacy MD5 salt.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                              type: object
+                            rangeMask:
+                              description: Replace selected slices of the value. Only
+                                existing legacy range masks can omit slices.
+                              properties:
+                                slices:
+                                  items:
+                                    properties:
+                                      end:
+                                        description: End index (exclusive).
+                                        format: int64
+                                        type: integer
+                                      start:
+                                        description: Start index (inclusive).
+                                        format: int64
+                                        type: integer
+                                      substitution:
+                                        description: Replacement for this slice.
+                                        type: string
+                                    type: object
+                                  type: array
+                              type: object
+                            sha256Mask:
+                              description: Hash with SHA-256 using a salt generated
+                                by Bytebase for each query.
+                              type: object
+                          type: object
+                        description:
+                          description: The semantic type description. Optional.
+                          type: string
+                        id:
+                          description: Unique custom semantic type ID. Built-in IDs
+                            are reserved.
+                          type: string
+                        title:
+                          description: The semantic type title. Required.
+                          type: string
+                      type: object
+                    type: array
+                  workspaceProfile:
+                    properties:
+                      accessTokenDurationInSeconds:
+                        description: The duration for access token in seconds. Default
+                          is 3600 (1 hour). The duration should be at least 60 (one
+                          minute).
+                        format: int64
+                        type: integer
+                      announcement:
+                        description: Custom announcement. Will show as a banner in
+                          the Bytebase UI. Require ENTERPRISE subscription.
+                        properties:
+                          link:
+                            description: The optional link, user can follow the link
+                              to check extra details
+                            type: string
+                          text:
+                            description: The text of announcement. Leave it as empty
+                              string can clear the announcement
+                            type: string
+                          theme:
+                            description: Banner colors. Built-in presets (info/warning/critical)
+                              are a frontend-only concept that seeds these colors;
+                              the store only holds them.
+                            properties:
+                              background:
+                                description: The background color of the banner.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                              text:
+                                description: The text color of the banner.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                            type: object
+                        type: object
+                      databaseChangeMode:
+                        description: The workspace database change mode, support EDITOR
+                          or PIPELINE. Default PIPELINE
+                        type: string
+                      disallowPasswordSignin:
+                        description: Whether to disallow password signin (except workspace
+                          admins). Require ENTERPRISE subscription
+                        type: boolean
+                      disallowSignup:
+                        description: Disallow self-service signup, users can only
+                          be invited by the owner. Require PRO subscription.
+                        type: boolean
+                      domains:
+                        description: The workspace domain, e.g. bytebase.com. Required
+                          for the group
+                        items:
+                          type: string
+                        type: array
+                      enableAuditLogStdout:
+                        description: Enable audit logging to stdout in structured
+                          JSON format. Requires TEAM or ENTERPRISE license.
+                        type: boolean
+                      enforceIdentityDomain:
+                        description: Only user and group from the domains can be created
+                          and login.
+                        type: boolean
+                      externalUrl:
+                        description: 'The URL user visits Bytebase. The external URL
+                          is used for: 1. Constructing the correct callback URL when
+                          configuring the VCS provider. The callback URL points to
+                          the frontend; 2. Creating the correct webhook endpoint when
+                          configuring the project GitOps workflow. The webhook endpoint
+                          points to the backend.'
+                        type: string
+                      inactiveSessionTimeoutInSeconds:
+                        description: The inactivity timeout for a session, in seconds.
+                          Zero disables the timeout. Requires the token duration control
+                          license feature.
+                        format: int64
+                        type: integer
+                      maximumRequestExpirationInSeconds:
+                        description: The max expiration duration in seconds for data
+                          access requests. If the value is less than or equal to 0,
+                          we will remove the setting. AKA no limit.
+                        format: int64
+                        type: integer
+                      maximumRoleExpirationInSeconds:
+                        description: 'The max expiration duration in seconds for request
+                          role. Deprecated: use just-in-time access request flows
+                          instead. If the value is less than or equal to 0, we will
+                          remove the setting. AKA no limit.'
+                        format: int64
+                        type: integer
+                      passwordRestriction:
+                        description: Password restriction settings.
+                        properties:
+                          minLength:
+                            description: min_length is the minimum length for password,
+                              should be no less than 8.
+                            format: int64
+                            type: integer
+                          passwordRotationInSeconds:
+                            description: password_rotation requires users to reset
+                              their password after the duration. The duration should
+                              be at least 86400 (one day).
+                            format: int64
+                            type: integer
+                          requireLetter:
+                            description: require_letter requires the password must
+                              contain at least one letter, regardless of upper case
+                              or lower case.
+                            type: boolean
+                          requireNumber:
+                            description: require_number requires the password must
+                              contain at least one number.
+                            type: boolean
+                          requireResetPasswordForFirstLogin:
+                            description: require_reset_password_for_first_login requires
+                              users to reset their password after the 1st login.
+                            type: boolean
+                          requireSpecialCharacter:
+                            description: require_special_character requires the password
+                              must contain at least one special character.
+                            type: boolean
+                          requireUppercaseLetter:
+                            description: require_uppercase_letter requires the password
+                              must contain at least one upper case letter.
+                            type: boolean
+                        type: object
+                      queryTimeoutInSeconds:
+                        description: The maximum time allowed for a query to run in
+                          SQL Editor, in seconds. No limit when the value <= 0.
+                        format: int64
+                        type: integer
+                      refreshTokenDurationInSeconds:
+                        description: The duration for refresh token in seconds. Default
+                          is 604800 (7 days). The duration should be at least 3600
+                          (one hour).
+                        format: int64
+                        type: integer
+                      sqlResultSize:
+                        description: The size limit in bytes for SQL query results.
+                          The default value is 100MB.
+                        format: int64
+                        type: integer
+                      watermark:
+                        description: Whether to display watermark on pages. Requires
+                          ENTERPRISE license.
+                        type: boolean
+                    type: object
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  ai:
+                    description: The AI workspace setting. Omitted fields are not
+                      changed. AI provider settings are managed by the server in SaaS
+                      mode. To disable AI SQL review, set sql_review_enabled to false
+                      and apply before removal. On self-hosted instances, set enabled
+                      to false and apply to disable general AI.
+                    properties:
+                      apiKeySecretRef:
+                        description: The AI API key. Omit to preserve the existing
+                          key. Cannot be changed in SaaS mode.
+                        properties:
+                          key:
+                            description: The key to select.
+                            type: string
+                          name:
+                            description: Name of the secret.
+                            type: string
+                          namespace:
+                            description: Namespace of the secret.
+                            type: string
+                        required:
+                        - key
+                        - name
+                        - namespace
+                        type: object
+                      enabled:
+                        description: Whether AI features are enabled. Cannot be changed
+                          in SaaS mode.
+                        type: boolean
+                      endpoint:
+                        description: The AI API endpoint. Required when AI is enabled.
+                          Cannot be changed in SaaS mode.
+                        type: string
+                      model:
+                        description: The AI model. Required when AI is enabled. Cannot
+                          be changed in SaaS mode.
+                        type: string
+                      provider:
+                        description: AI provider. Cannot be changed in SaaS mode.
+                        type: string
+                      sqlReviewEnabled:
+                        description: Whether AI SQL review is enabled. Enabling it
+                          requires a Bytebase plan that includes AI SQL review. This
+                          does not change whether general AI features are enabled.
+                          In SaaS mode, configure only this field.
+                        type: boolean
+                    type: object
+                  appIm:
+                    description: 'The APP_IM workspace setting. Configures Slack/Feishu/Wecom/Lark/DingTalk/Teams
+                      integrations. All credential and identifier fields are write-only
+                      — the server returns empty payloads on GET, so values cannot
+                      round-trip through state. This resource owns all six integrations:
+                      omitted blocks disable those integrations, and destroying the
+                      resource disables all integrations.'
+                    properties:
+                      dingtalk:
+                        description: DingTalk integration.
+                        properties:
+                          clientIdSecretRef:
+                            description: The DingTalk client id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          clientSecretSecretRef:
+                            description: The DingTalk client secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          robotCodeSecretRef:
+                            description: The DingTalk robot code.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        required:
+                        - clientIdSecretRef
+                        - clientSecretSecretRef
+                        - robotCodeSecretRef
+                        type: object
+                      feishu:
+                        description: Feishu integration.
+                        properties:
+                          appIdSecretRef:
+                            description: The Feishu app id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          appSecretSecretRef:
+                            description: The Feishu app secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        required:
+                        - appIdSecretRef
+                        - appSecretSecretRef
+                        type: object
+                      lark:
+                        description: Lark integration.
+                        properties:
+                          appIdSecretRef:
+                            description: The Lark app id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          appSecretSecretRef:
+                            description: The Lark app secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        required:
+                        - appIdSecretRef
+                        - appSecretSecretRef
+                        type: object
+                      slack:
+                        description: Slack integration.
+                        properties:
+                          tokenSecretRef:
+                            description: The Slack bot token.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        required:
+                        - tokenSecretRef
+                        type: object
+                      teams:
+                        description: Microsoft Teams integration.
+                        properties:
+                          clientIdSecretRef:
+                            description: The Teams client id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          clientSecretSecretRef:
+                            description: The Teams client secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          tenantIdSecretRef:
+                            description: The Teams tenant id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        required:
+                        - clientIdSecretRef
+                        - clientSecretSecretRef
+                        - tenantIdSecretRef
+                        type: object
+                      wecom:
+                        description: WeCom integration.
+                        properties:
+                          agentIdSecretRef:
+                            description: The WeCom agent id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          corpIdSecretRef:
+                            description: The WeCom corp id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          secretSecretRef:
+                            description: The WeCom secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        required:
+                        - agentIdSecretRef
+                        - corpIdSecretRef
+                        - secretSecretRef
+                        type: object
+                    type: object
+                  approvalFlow:
+                    description: Configure risk level and approval flow for different
+                      tasks. Require ENTERPRISE subscription.
+                    items:
+                      properties:
+                        rules:
+                          description: Rules are evaluated in order, first matching
+                            rule applies.
+                          items:
+                            properties:
+                              condition:
+                                description: The condition that is associated with
+                                  the rule. Check the proto message https://github.com/bytebase/bytebase/blob/release/3.17.0/proto/v1/v1/setting_service.proto#L291
+                                  for details.
+                                type: string
+                              flow:
+                                items:
+                                  properties:
+                                    description:
+                                      type: string
+                                    roles:
+                                      description: The role require to review in this
+                                        step
+                                      items:
+                                        type: string
+                                      type: array
+                                    title:
+                                      type: string
+                                  type: object
+                                type: array
+                              source:
+                                description: The source for this rule can be CHANGE_DATABASE,
+                                  CREATE_DATABASE, REQUEST_ROLE, or REQUEST_ACCESS.
+                                  If the source is not set, the condition must only
+                                  contain "resource.project_id" or "true", and the
+                                  rule will serve as a fallback without a specific
+                                  source.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  classification:
+                    description: Classification for data masking. Require ENTERPRISE
+                      subscription.
+                    properties:
+                      classifications:
+                        items:
+                          properties:
+                            id:
+                              description: The classification unique id, must in {number}-{number}
+                                format.
+                              type: string
+                            level:
+                              description: The classification sensitivity level. Maps
+                                to Level.level.
+                              format: int64
+                              type: integer
+                            title:
+                              description: The classification title.
+                              type: string
+                          type: object
+                        type: array
+                      id:
+                        description: The classification unique uuid.
+                        type: string
+                      levels:
+                        items:
+                          properties:
+                            level:
+                              description: The numeric level for ordering. Higher
+                                means more sensitive.
+                              format: int64
+                              type: integer
+                            title:
+                              description: The classification level title.
+                              type: string
+                          type: object
+                        type: array
+                      title:
+                        description: The classification title. Optional.
+                        type: string
+                    type: object
+                  environmentSetting:
+                    description: The environment
+                    items:
+                      properties:
+                        environment:
+                          items:
+                            properties:
+                              color:
+                                description: The environment color.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                              id:
+                                description: The environment unique id.
+                                type: string
+                              protected:
+                                description: The environment is protected or not.
+                                type: boolean
+                              title:
+                                description: The environment display name.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  export:
+                    description: The workspace SharePoint export application. Requires
+                      the SharePoint export license feature and a self-hosted server.
+                      Omitted fields preserve server values. Configure an empty export
+                      {} block to clear the application and its secret. Destroying
+                      the resource preserves these shared credentials.
+                    properties:
+                      sharepoint:
+                        description: The Microsoft Entra application used to upload
+                          exports to SharePoint.
+                        properties:
+                          clientId:
+                            description: The Microsoft Entra application ID. Omit
+                              to preserve the current value.
+                            type: string
+                          clientSecretSecretRef:
+                            description: The application secret. Set client_secret_version
+                              to a positive integer and increment it whenever this
+                              value changes. Omit both to preserve the stored secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          clientSecretVersion:
+                            description: Local rotation marker, not a server version.
+                              Set to at least 1 with client_secret and increment to
+                              rotate it. Unrelated updates never resend an unchanged
+                              secret.
+                            format: int64
+                            type: integer
+                          tenantId:
+                            description: The Microsoft Entra tenant ID. Omit to preserve
+                              the current value.
+                            type: string
+                        type: object
+                    type: object
+                  mcp:
+                    description: The MCP workspace setting.
+                    properties:
+                      capability:
+                        description: 'The workspace MCP capability ceiling: DISABLED,
+                          READ_ONLY, or READ_WRITE. MCP sessions remain bounded by
+                          the connected user''s permissions.'
+                        type: string
+                    type: object
+                  name:
+                    description: The setting name in settings/{name} format. Supports
+                      "WORKSPACE_APPROVAL", "WORKSPACE_PROFILE", "DATA_CLASSIFICATION",
+                      "SEMANTIC_TYPES", "ENVIRONMENT", "APP_IM", "AI", "MCP", and
+                      "EXPORT".
+                    type: string
+                  semanticTypes:
+                    description: Semantic types for data masking. Require ENTERPRISE
+                      subscription.
+                    items:
+                      properties:
+                        algorithm:
+                          description: Optional legacy fallback. Configure algorithms
+                            on global masking rules for new policies.
+                          properties:
+                            fullMask:
+                              description: Replace the entire value.
+                              properties:
+                                substitution:
+                                  description: Replacement string, at most 16 bytes.
+                                  type: string
+                              type: object
+                            innerOuterMask:
+                              description: Mask the inner or outer part of the value.
+                              properties:
+                                prefixLen:
+                                  description: Length of the prefix.
+                                  format: int64
+                                  type: integer
+                                substitution:
+                                  description: Replacement for the masked substring.
+                                  type: string
+                                suffixLen:
+                                  description: Length of the suffix.
+                                  format: int64
+                                  type: integer
+                                type:
+                                  description: INNER or OUTER.
+                                  type: string
+                              type: object
+                            md5Mask:
+                              description: Legacy MD5 masking. Prefer sha256_mask
+                                for new rules.
+                              properties:
+                                saltSecretRef:
+                                  description: Legacy MD5 salt.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                              required:
+                              - saltSecretRef
+                              type: object
+                            rangeMask:
+                              description: Replace selected slices of the value. Only
+                                existing legacy range masks can omit slices.
+                              properties:
+                                slices:
+                                  items:
+                                    properties:
+                                      end:
+                                        description: End index (exclusive).
+                                        format: int64
+                                        type: integer
+                                      start:
+                                        description: Start index (inclusive).
+                                        format: int64
+                                        type: integer
+                                      substitution:
+                                        description: Replacement for this slice.
+                                        type: string
+                                    type: object
+                                  type: array
+                              type: object
+                            sha256Mask:
+                              description: Hash with SHA-256 using a salt generated
+                                by Bytebase for each query.
+                              type: object
+                          type: object
+                        description:
+                          description: The semantic type description. Optional.
+                          type: string
+                        id:
+                          description: Unique custom semantic type ID. Built-in IDs
+                            are reserved.
+                          type: string
+                        title:
+                          description: The semantic type title. Required.
+                          type: string
+                      type: object
+                    type: array
+                  workspaceProfile:
+                    properties:
+                      accessTokenDurationInSeconds:
+                        description: The duration for access token in seconds. Default
+                          is 3600 (1 hour). The duration should be at least 60 (one
+                          minute).
+                        format: int64
+                        type: integer
+                      announcement:
+                        description: Custom announcement. Will show as a banner in
+                          the Bytebase UI. Require ENTERPRISE subscription.
+                        properties:
+                          link:
+                            description: The optional link, user can follow the link
+                              to check extra details
+                            type: string
+                          text:
+                            description: The text of announcement. Leave it as empty
+                              string can clear the announcement
+                            type: string
+                          theme:
+                            description: Banner colors. Built-in presets (info/warning/critical)
+                              are a frontend-only concept that seeds these colors;
+                              the store only holds them.
+                            properties:
+                              background:
+                                description: The background color of the banner.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                              text:
+                                description: The text color of the banner.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                            type: object
+                        type: object
+                      databaseChangeMode:
+                        description: The workspace database change mode, support EDITOR
+                          or PIPELINE. Default PIPELINE
+                        type: string
+                      disallowPasswordSignin:
+                        description: Whether to disallow password signin (except workspace
+                          admins). Require ENTERPRISE subscription
+                        type: boolean
+                      disallowSignup:
+                        description: Disallow self-service signup, users can only
+                          be invited by the owner. Require PRO subscription.
+                        type: boolean
+                      domains:
+                        description: The workspace domain, e.g. bytebase.com. Required
+                          for the group
+                        items:
+                          type: string
+                        type: array
+                      enableAuditLogStdout:
+                        description: Enable audit logging to stdout in structured
+                          JSON format. Requires TEAM or ENTERPRISE license.
+                        type: boolean
+                      enforceIdentityDomain:
+                        description: Only user and group from the domains can be created
+                          and login.
+                        type: boolean
+                      externalUrl:
+                        description: 'The URL user visits Bytebase. The external URL
+                          is used for: 1. Constructing the correct callback URL when
+                          configuring the VCS provider. The callback URL points to
+                          the frontend; 2. Creating the correct webhook endpoint when
+                          configuring the project GitOps workflow. The webhook endpoint
+                          points to the backend.'
+                        type: string
+                      inactiveSessionTimeoutInSeconds:
+                        description: The inactivity timeout for a session, in seconds.
+                          Zero disables the timeout. Requires the token duration control
+                          license feature.
+                        format: int64
+                        type: integer
+                      maximumRequestExpirationInSeconds:
+                        description: The max expiration duration in seconds for data
+                          access requests. If the value is less than or equal to 0,
+                          we will remove the setting. AKA no limit.
+                        format: int64
+                        type: integer
+                      maximumRoleExpirationInSeconds:
+                        description: 'The max expiration duration in seconds for request
+                          role. Deprecated: use just-in-time access request flows
+                          instead. If the value is less than or equal to 0, we will
+                          remove the setting. AKA no limit.'
+                        format: int64
+                        type: integer
+                      passwordRestriction:
+                        description: Password restriction settings.
+                        properties:
+                          minLength:
+                            description: min_length is the minimum length for password,
+                              should be no less than 8.
+                            format: int64
+                            type: integer
+                          passwordRotationInSeconds:
+                            description: password_rotation requires users to reset
+                              their password after the duration. The duration should
+                              be at least 86400 (one day).
+                            format: int64
+                            type: integer
+                          requireLetter:
+                            description: require_letter requires the password must
+                              contain at least one letter, regardless of upper case
+                              or lower case.
+                            type: boolean
+                          requireNumber:
+                            description: require_number requires the password must
+                              contain at least one number.
+                            type: boolean
+                          requireResetPasswordForFirstLogin:
+                            description: require_reset_password_for_first_login requires
+                              users to reset their password after the 1st login.
+                            type: boolean
+                          requireSpecialCharacter:
+                            description: require_special_character requires the password
+                              must contain at least one special character.
+                            type: boolean
+                          requireUppercaseLetter:
+                            description: require_uppercase_letter requires the password
+                              must contain at least one upper case letter.
+                            type: boolean
+                        type: object
+                      queryTimeoutInSeconds:
+                        description: The maximum time allowed for a query to run in
+                          SQL Editor, in seconds. No limit when the value <= 0.
+                        format: int64
+                        type: integer
+                      refreshTokenDurationInSeconds:
+                        description: The duration for refresh token in seconds. Default
+                          is 604800 (7 days). The duration should be at least 3600
+                          (one hour).
+                        format: int64
+                        type: integer
+                      sqlResultSize:
+                        description: The size limit in bytes for SQL query results.
+                          The default value is 100MB.
+                        format: int64
+                        type: integer
+                      watermark:
+                        description: Whether to display watermark on pages. Requires
+                          ENTERPRISE license.
+                        type: boolean
+                    type: object
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: SettingStatus defines the observed state of Setting.
+            properties:
+              atProvider:
+                properties:
+                  ai:
+                    description: The AI workspace setting. Omitted fields are not
+                      changed. AI provider settings are managed by the server in SaaS
+                      mode. To disable AI SQL review, set sql_review_enabled to false
+                      and apply before removal. On self-hosted instances, set enabled
+                      to false and apply to disable general AI.
+                    properties:
+                      enabled:
+                        description: Whether AI features are enabled. Cannot be changed
+                          in SaaS mode.
+                        type: boolean
+                      endpoint:
+                        description: The AI API endpoint. Required when AI is enabled.
+                          Cannot be changed in SaaS mode.
+                        type: string
+                      model:
+                        description: The AI model. Required when AI is enabled. Cannot
+                          be changed in SaaS mode.
+                        type: string
+                      provider:
+                        description: AI provider. Cannot be changed in SaaS mode.
+                        type: string
+                      sqlReviewEnabled:
+                        description: Whether AI SQL review is enabled. Enabling it
+                          requires a Bytebase plan that includes AI SQL review. This
+                          does not change whether general AI features are enabled.
+                          In SaaS mode, configure only this field.
+                        type: boolean
+                      version:
+                        description: The API version reported by Bytebase. Read-only.
+                        type: string
+                    type: object
+                  appIm:
+                    description: 'The APP_IM workspace setting. Configures Slack/Feishu/Wecom/Lark/DingTalk/Teams
+                      integrations. All credential and identifier fields are write-only
+                      — the server returns empty payloads on GET, so values cannot
+                      round-trip through state. This resource owns all six integrations:
+                      omitted blocks disable those integrations, and destroying the
+                      resource disables all integrations.'
+                    properties:
+                      dingtalk:
+                        description: DingTalk integration.
+                        properties:
+                          clientIdSecretRef:
+                            description: The DingTalk client id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          clientSecretSecretRef:
+                            description: The DingTalk client secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          robotCodeSecretRef:
+                            description: The DingTalk robot code.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      feishu:
+                        description: Feishu integration.
+                        properties:
+                          appIdSecretRef:
+                            description: The Feishu app id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          appSecretSecretRef:
+                            description: The Feishu app secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      lark:
+                        description: Lark integration.
+                        properties:
+                          appIdSecretRef:
+                            description: The Lark app id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          appSecretSecretRef:
+                            description: The Lark app secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      slack:
+                        description: Slack integration.
+                        properties:
+                          tokenSecretRef:
+                            description: The Slack bot token.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      teams:
+                        description: Microsoft Teams integration.
+                        properties:
+                          clientIdSecretRef:
+                            description: The Teams client id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          clientSecretSecretRef:
+                            description: The Teams client secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          tenantIdSecretRef:
+                            description: The Teams tenant id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                      wecom:
+                        description: WeCom integration.
+                        properties:
+                          agentIdSecretRef:
+                            description: The WeCom agent id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          corpIdSecretRef:
+                            description: The WeCom corp id.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                          secretSecretRef:
+                            description: The WeCom secret.
+                            properties:
+                              key:
+                                description: The key to select.
+                                type: string
+                              name:
+                                description: Name of the secret.
+                                type: string
+                              namespace:
+                                description: Namespace of the secret.
+                                type: string
+                            required:
+                            - key
+                            - name
+                            - namespace
+                            type: object
+                        type: object
+                    type: object
+                  approvalFlow:
+                    description: Configure risk level and approval flow for different
+                      tasks. Require ENTERPRISE subscription.
+                    items:
+                      properties:
+                        rules:
+                          description: Rules are evaluated in order, first matching
+                            rule applies.
+                          items:
+                            properties:
+                              condition:
+                                description: The condition that is associated with
+                                  the rule. Check the proto message https://github.com/bytebase/bytebase/blob/release/3.17.0/proto/v1/v1/setting_service.proto#L291
+                                  for details.
+                                type: string
+                              flow:
+                                items:
+                                  properties:
+                                    description:
+                                      type: string
+                                    roles:
+                                      description: The role require to review in this
+                                        step
+                                      items:
+                                        type: string
+                                      type: array
+                                    title:
+                                      type: string
+                                  type: object
+                                type: array
+                              source:
+                                description: The source for this rule can be CHANGE_DATABASE,
+                                  CREATE_DATABASE, REQUEST_ROLE, or REQUEST_ACCESS.
+                                  If the source is not set, the condition must only
+                                  contain "resource.project_id" or "true", and the
+                                  rule will serve as a fallback without a specific
+                                  source.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  classification:
+                    description: Classification for data masking. Require ENTERPRISE
+                      subscription.
+                    properties:
+                      classifications:
+                        items:
+                          properties:
+                            id:
+                              description: The classification unique id, must in {number}-{number}
+                                format.
+                              type: string
+                            level:
+                              description: The classification sensitivity level. Maps
+                                to Level.level.
+                              format: int64
+                              type: integer
+                            title:
+                              description: The classification title.
+                              type: string
+                          type: object
+                        type: array
+                      id:
+                        description: The classification unique uuid.
+                        type: string
+                      levels:
+                        items:
+                          properties:
+                            level:
+                              description: The numeric level for ordering. Higher
+                                means more sensitive.
+                              format: int64
+                              type: integer
+                            title:
+                              description: The classification level title.
+                              type: string
+                          type: object
+                        type: array
+                      title:
+                        description: The classification title. Optional.
+                        type: string
+                    type: object
+                  environmentSetting:
+                    description: The environment
+                    items:
+                      properties:
+                        environment:
+                          items:
+                            properties:
+                              color:
+                                description: The environment color.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                              id:
+                                description: The environment unique id.
+                                type: string
+                              name:
+                                description: The environment readonly name in environments/{id}
+                                  format.
+                                type: string
+                              protected:
+                                description: The environment is protected or not.
+                                type: boolean
+                              title:
+                                description: The environment display name.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  export:
+                    description: The workspace SharePoint export application. Requires
+                      the SharePoint export license feature and a self-hosted server.
+                      Omitted fields preserve server values. Configure an empty export
+                      {} block to clear the application and its secret. Destroying
+                      the resource preserves these shared credentials.
+                    properties:
+                      sharepoint:
+                        description: The Microsoft Entra application used to upload
+                          exports to SharePoint.
+                        properties:
+                          clientId:
+                            description: The Microsoft Entra application ID. Omit
+                              to preserve the current value.
+                            type: string
+                          clientSecretSet:
+                            description: Whether the server stores a SharePoint application
+                              secret. The secret is never returned.
+                            type: boolean
+                          clientSecretVersion:
+                            description: Local rotation marker, not a server version.
+                              Set to at least 1 with client_secret and increment to
+                              rotate it. Unrelated updates never resend an unchanged
+                              secret.
+                            format: int64
+                            type: integer
+                          tenantId:
+                            description: The Microsoft Entra tenant ID. Omit to preserve
+                              the current value.
+                            type: string
+                        type: object
+                    type: object
+                  id:
+                    type: string
+                  mcp:
+                    description: The MCP workspace setting.
+                    properties:
+                      capability:
+                        description: 'The workspace MCP capability ceiling: DISABLED,
+                          READ_ONLY, or READ_WRITE. MCP sessions remain bounded by
+                          the connected user''s permissions.'
+                        type: string
+                    type: object
+                  name:
+                    description: The setting name in settings/{name} format. Supports
+                      "WORKSPACE_APPROVAL", "WORKSPACE_PROFILE", "DATA_CLASSIFICATION",
+                      "SEMANTIC_TYPES", "ENVIRONMENT", "APP_IM", "AI", "MCP", and
+                      "EXPORT".
+                    type: string
+                  semanticTypes:
+                    description: Semantic types for data masking. Require ENTERPRISE
+                      subscription.
+                    items:
+                      properties:
+                        algorithm:
+                          description: Optional legacy fallback. Configure algorithms
+                            on global masking rules for new policies.
+                          properties:
+                            fullMask:
+                              description: Replace the entire value.
+                              properties:
+                                substitution:
+                                  description: Replacement string, at most 16 bytes.
+                                  type: string
+                              type: object
+                            innerOuterMask:
+                              description: Mask the inner or outer part of the value.
+                              properties:
+                                prefixLen:
+                                  description: Length of the prefix.
+                                  format: int64
+                                  type: integer
+                                substitution:
+                                  description: Replacement for the masked substring.
+                                  type: string
+                                suffixLen:
+                                  description: Length of the suffix.
+                                  format: int64
+                                  type: integer
+                                type:
+                                  description: INNER or OUTER.
+                                  type: string
+                              type: object
+                            md5Mask:
+                              description: Legacy MD5 masking. Prefer sha256_mask
+                                for new rules.
+                              properties:
+                                saltSecretRef:
+                                  description: Legacy MD5 salt.
+                                  properties:
+                                    key:
+                                      description: The key to select.
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                    namespace:
+                                      description: Namespace of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  - namespace
+                                  type: object
+                              type: object
+                            rangeMask:
+                              description: Replace selected slices of the value. Only
+                                existing legacy range masks can omit slices.
+                              properties:
+                                slices:
+                                  items:
+                                    properties:
+                                      end:
+                                        description: End index (exclusive).
+                                        format: int64
+                                        type: integer
+                                      start:
+                                        description: Start index (inclusive).
+                                        format: int64
+                                        type: integer
+                                      substitution:
+                                        description: Replacement for this slice.
+                                        type: string
+                                    type: object
+                                  type: array
+                              type: object
+                            sha256Mask:
+                              description: Hash with SHA-256 using a salt generated
+                                by Bytebase for each query.
+                              type: object
+                          type: object
+                        description:
+                          description: The semantic type description. Optional.
+                          type: string
+                        id:
+                          description: Unique custom semantic type ID. Built-in IDs
+                            are reserved.
+                          type: string
+                        title:
+                          description: The semantic type title. Required.
+                          type: string
+                      type: object
+                    type: array
+                  workspaceProfile:
+                    properties:
+                      accessTokenDurationInSeconds:
+                        description: The duration for access token in seconds. Default
+                          is 3600 (1 hour). The duration should be at least 60 (one
+                          minute).
+                        format: int64
+                        type: integer
+                      announcement:
+                        description: Custom announcement. Will show as a banner in
+                          the Bytebase UI. Require ENTERPRISE subscription.
+                        properties:
+                          link:
+                            description: The optional link, user can follow the link
+                              to check extra details
+                            type: string
+                          text:
+                            description: The text of announcement. Leave it as empty
+                              string can clear the announcement
+                            type: string
+                          theme:
+                            description: Banner colors. Built-in presets (info/warning/critical)
+                              are a frontend-only concept that seeds these colors;
+                              the store only holds them.
+                            properties:
+                              background:
+                                description: The background color of the banner.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                              text:
+                                description: The text color of the banner.
+                                properties:
+                                  blue:
+                                    description: The amount of blue in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                  green:
+                                    description: The amount of green in the color
+                                      as a value in the interval [0, 1].
+                                    type: number
+                                  red:
+                                    description: The amount of red in the color as
+                                      a value in the interval [0, 1].
+                                    type: number
+                                type: object
+                            type: object
+                        type: object
+                      databaseChangeMode:
+                        description: The workspace database change mode, support EDITOR
+                          or PIPELINE. Default PIPELINE
+                        type: string
+                      disallowPasswordSignin:
+                        description: Whether to disallow password signin (except workspace
+                          admins). Require ENTERPRISE subscription
+                        type: boolean
+                      disallowSignup:
+                        description: Disallow self-service signup, users can only
+                          be invited by the owner. Require PRO subscription.
+                        type: boolean
+                      domains:
+                        description: The workspace domain, e.g. bytebase.com. Required
+                          for the group
+                        items:
+                          type: string
+                        type: array
+                      enableAuditLogStdout:
+                        description: Enable audit logging to stdout in structured
+                          JSON format. Requires TEAM or ENTERPRISE license.
+                        type: boolean
+                      enforceIdentityDomain:
+                        description: Only user and group from the domains can be created
+                          and login.
+                        type: boolean
+                      externalUrl:
+                        description: 'The URL user visits Bytebase. The external URL
+                          is used for: 1. Constructing the correct callback URL when
+                          configuring the VCS provider. The callback URL points to
+                          the frontend; 2. Creating the correct webhook endpoint when
+                          configuring the project GitOps workflow. The webhook endpoint
+                          points to the backend.'
+                        type: string
+                      inactiveSessionTimeoutInSeconds:
+                        description: The inactivity timeout for a session, in seconds.
+                          Zero disables the timeout. Requires the token duration control
+                          license feature.
+                        format: int64
+                        type: integer
+                      maximumRequestExpirationInSeconds:
+                        description: The max expiration duration in seconds for data
+                          access requests. If the value is less than or equal to 0,
+                          we will remove the setting. AKA no limit.
+                        format: int64
+                        type: integer
+                      maximumRoleExpirationInSeconds:
+                        description: 'The max expiration duration in seconds for request
+                          role. Deprecated: use just-in-time access request flows
+                          instead. If the value is less than or equal to 0, we will
+                          remove the setting. AKA no limit.'
+                        format: int64
+                        type: integer
+                      passwordRestriction:
+                        description: Password restriction settings.
+                        properties:
+                          minLength:
+                            description: min_length is the minimum length for password,
+                              should be no less than 8.
+                            format: int64
+                            type: integer
+                          passwordRotationInSeconds:
+                            description: password_rotation requires users to reset
+                              their password after the duration. The duration should
+                              be at least 86400 (one day).
+                            format: int64
+                            type: integer
+                          requireLetter:
+                            description: require_letter requires the password must
+                              contain at least one letter, regardless of upper case
+                              or lower case.
+                            type: boolean
+                          requireNumber:
+                            description: require_number requires the password must
+                              contain at least one number.
+                            type: boolean
+                          requireResetPasswordForFirstLogin:
+                            description: require_reset_password_for_first_login requires
+                              users to reset their password after the 1st login.
+                            type: boolean
+                          requireSpecialCharacter:
+                            description: require_special_character requires the password
+                              must contain at least one special character.
+                            type: boolean
+                          requireUppercaseLetter:
+                            description: require_uppercase_letter requires the password
+                              must contain at least one upper case letter.
+                            type: boolean
+                        type: object
+                      queryTimeoutInSeconds:
+                        description: The maximum time allowed for a query to run in
+                          SQL Editor, in seconds. No limit when the value <= 0.
+                        format: int64
+                        type: integer
+                      refreshTokenDurationInSeconds:
+                        description: The duration for refresh token in seconds. Default
+                          is 604800 (7 days). The duration should be at least 3600
+                          (one hour).
+                        format: int64
+                        type: integer
+                      sqlResultSize:
+                        description: The size limit in bytes for SQL query results.
+                          The default value is 100MB.
+                        format: int64
+                        type: integer
+                      watermark:
+                        description: Whether to display watermark on pages. Requires
+                          ENTERPRISE license.
+                        type: boolean
+                    type: object
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

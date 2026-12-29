@@ -1,0 +1,14 @@
+apiVersion: project.bytebase.m.crossplane.io/v1alpha1
+kind: DatabaseGroup
+metadata:
+  name: example-all-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    title: All example databases
+    condition: resource.environment_id == "example-ns"
+    projectRef:
+      name: example-ns
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

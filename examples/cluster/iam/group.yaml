@@ -1,0 +1,15 @@
+apiVersion: iam.bytebase.crossplane.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    crossplane.io/external-name: example-group@example.com
+  name: example
+spec:
+  forProvider:
+    title: Example group
+    description: Managed by Crossplane
+    members:
+      - member: users/example@example.com
+        role: OWNER
+  providerConfigRef:
+    name: default

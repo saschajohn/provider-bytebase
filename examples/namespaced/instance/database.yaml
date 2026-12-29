@@ -1,0 +1,16 @@
+apiVersion: instance.bytebase.m.crossplane.io/v1alpha1
+kind: Database
+metadata:
+  name: example-app-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    # The database must exist, and must have been synced by the instance.
+    name: instances/example-pg-ns/databases/app
+    projectRef:
+      name: example-ns
+    labels:
+      tier: backend
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

@@ -1,0 +1,25 @@
+apiVersion: iam.bytebase.m.crossplane.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    crossplane.io/external-name: example-ns@example.com
+  name: example-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    title: Example User
+    passwordSecretRef:
+      name: example-user
+      key: password
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: example-user
+  namespace: crossplane-system
+type: Opaque
+stringData:
+  password: Ex4mple-passw0rd

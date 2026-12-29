@@ -1,0 +1,20 @@
+apiVersion: iam.bytebase.crossplane.io/v1alpha1
+kind: IAMPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: iam/v1alpha1/iampolicy
+  labels:
+    testing.upbound.io/example-name: project
+  name: project
+spec:
+  forProvider:
+    bindings:
+      readers:
+        condition:
+          database: instances/prod/databases/payments
+          expire_timestamp: "2027-12-31T00:00:00Z"
+        members:
+        - group:team-a@example.com
+        - group:team-b@example.com
+        role: roles/sqlEditorReadUser
+    parent: ${bytebase_project.payments.name}

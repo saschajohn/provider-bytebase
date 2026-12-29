@@ -1,0 +1,12 @@
+apiVersion: iam.bytebase.crossplane.io/v1alpha1
+kind: Role
+metadata:
+  name: example-reader
+spec:
+  forProvider:
+    title: Example reader
+    description: Can view projects
+    permissions:
+      - bb.projects.get
+  providerConfigRef:
+    name: default

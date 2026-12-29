@@ -1,0 +1,32 @@
+apiVersion: instance.bytebase.m.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  name: example-pg-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    title: Example PostgreSQL
+    engine: POSTGRES
+    environmentRef:
+      name: example-ns
+    dataSources:
+      - id: admin
+        type: ADMIN
+        host: postgres.example.com
+        port: "5432"
+        username: postgres
+        passwordSecretRef:
+          name: example-pg
+          key: password
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: example-pg
+  namespace: crossplane-system
+type: Opaque
+stringData:
+  password: example-password

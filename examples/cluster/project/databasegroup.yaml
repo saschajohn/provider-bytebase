@@ -1,0 +1,12 @@
+apiVersion: project.bytebase.crossplane.io/v1alpha1
+kind: DatabaseGroup
+metadata:
+  name: example-all
+spec:
+  forProvider:
+    title: All example databases
+    condition: resource.environment_id == "example"
+    projectRef:
+      name: example
+  providerConfigRef:
+    name: default

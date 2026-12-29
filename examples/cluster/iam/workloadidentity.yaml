@@ -1,0 +1,16 @@
+apiVersion: iam.bytebase.crossplane.io/v1alpha1
+kind: WorkloadIdentity
+metadata:
+  name: example
+spec:
+  forProvider:
+    workloadIdentityId: example
+    title: Example workload identity
+    workloadIdentityConfig:
+      providerType: GITHUB
+      issuerUrl: https://token.actions.githubusercontent.com
+      allowedAudiences:
+        - https://github.com/example
+      subjectPattern: repo:example/app:ref:refs/heads/main
+  providerConfigRef:
+    name: default
