@@ -1,0 +1,34 @@
+apiVersion: iam.bytebase.crossplane.io/v1alpha1
+kind: IdentityProvider
+metadata:
+  name: example-ldap
+spec:
+  forProvider:
+    title: Example LDAP
+    domain: example.com
+    type: LDAP
+    ldapConfig:
+      host: ldap.example.com
+      port: 636
+      securityProtocol: LDAPS
+      bindDn: cn=admin,dc=example,dc=com
+      bindPasswordSecretRef:
+        name: example-ldap
+        namespace: crossplane-system
+        key: bindPassword
+      baseDn: ou=users,dc=example,dc=com
+      userFilter: (uid=%s)
+      fieldMapping:
+        identifier: uid
+        displayName: cn
+  providerConfigRef:
+    name: default
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: example-ldap
+  namespace: crossplane-system
+type: Opaque
+stringData:
+  bindPassword: example-secret

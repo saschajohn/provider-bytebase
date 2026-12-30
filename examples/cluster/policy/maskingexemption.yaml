@@ -1,0 +1,20 @@
+apiVersion: policy.bytebase.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  name: example-masking-exemption
+spec:
+  forProvider:
+    parent: projects/example
+    type: MASKING_EXEMPTION
+    enforce: true
+    maskingExemptionPolicy:
+      exemptions:
+        - members:
+            - user:example@example.com
+          database: instances/example-pg/databases/app
+          table: customer
+          columns:
+            - email
+          reason: Support
+  providerConfigRef:
+    name: default

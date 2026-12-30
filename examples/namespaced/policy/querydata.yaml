@@ -1,0 +1,15 @@
+apiVersion: policy.bytebase.m.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  name: example-query-data-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    parent: projects/example-ns
+    type: DATA_QUERY
+    enforce: true
+    queryDataPolicy:
+      maximumResultRows: 100
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

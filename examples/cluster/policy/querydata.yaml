@@ -1,0 +1,13 @@
+apiVersion: policy.bytebase.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  name: example-query-data
+spec:
+  forProvider:
+    parent: projects/example
+    type: DATA_QUERY
+    enforce: true
+    queryDataPolicy:
+      maximumResultRows: 100
+  providerConfigRef:
+    name: default
