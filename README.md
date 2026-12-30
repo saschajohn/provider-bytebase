@@ -11,7 +11,8 @@ This provider has its own version numbers:
 
 | provider-bytebase | Terraform provider | Tested with Bytebase |
 |---|---|---|
-| v0.1.x | 3.26.0 | 3.26.0, 3.23 with [limits](#older-bytebase-versions) |
+| v0.2.x | 3.26.0 | 3.26.0, 3.23 with [limits](#older-bytebase-versions) |
+| v0.1.x | 3.26.0 | 3.26.0 |
 
 A new Terraform provider version increases the minor version, and fixes of this
 provider increase the patch version. Breaking changes increase the minor version
