@@ -1,0 +1,24 @@
+apiVersion: workspace.bytebase.crossplane.io/v1alpha1
+kind: Setting
+metadata:
+  name: data-classification
+spec:
+  forProvider:
+    name: settings/DATA_CLASSIFICATION
+    classification:
+      id: 2b599739-41da-4c35-a9ff-4a73c6cfe32c
+      title: Example
+      levels:
+        - level: 1
+          title: Internal
+        - level: 2
+          title: Confidential
+      classifications:
+        - id: "1"
+          title: Basic
+          level: 1
+        - id: 1-1
+          title: Contact
+          level: 2
+  providerConfigRef:
+    name: default

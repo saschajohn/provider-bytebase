@@ -1,0 +1,22 @@
+apiVersion: policy.bytebase.m.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  name: example-masking-exemption-ns
+  namespace: crossplane-system
+spec:
+  forProvider:
+    parent: projects/example-ns
+    type: MASKING_EXEMPTION
+    enforce: true
+    maskingExemptionPolicy:
+      exemptions:
+        - members:
+            - user:example-ns@example.com
+          database: instances/example-pg-ns/databases/app
+          table: customer
+          columns:
+            - email
+          reason: Support
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

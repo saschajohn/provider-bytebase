@@ -1,0 +1,23 @@
+apiVersion: workspace.bytebase.crossplane.io/v1alpha1
+kind: Setting
+metadata:
+  name: semantic-types
+spec:
+  forProvider:
+    name: settings/SEMANTIC_TYPES
+    semanticTypes:
+      - id: 9c84e2a6-02e5-4031-89c5-13342b568f7b
+        title: Full mask
+        algorithm:
+          fullMask:
+            substitution: "***"
+      - id: 9c84e2a6-02e5-4031-89c5-13342b568f8b
+        title: Keep the first and last character
+        algorithm:
+          innerOuterMask:
+            type: INNER
+            prefixLen: 1
+            suffixLen: 1
+            substitution: "*"
+  providerConfigRef:
+    name: default

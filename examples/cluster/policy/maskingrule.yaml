@@ -1,0 +1,20 @@
+apiVersion: policy.bytebase.crossplane.io/v1alpha1
+kind: Policy
+metadata:
+  name: example-masking-rule
+spec:
+  forProvider:
+    # The ID of your workspace.
+    parent: workspaces/example
+    type: MASKING_RULE
+    enforce: true
+    globalMaskingPolicy:
+      rules:
+        # Bytebase 3.23 does not support algorithm, which leaves the
+        # data unmasked. Use semanticType with that version.
+        - id: mask-example
+          title: Mask the example environment
+          condition: resource.environment_id in ["example"]
+          semanticType: bb.default
+  providerConfigRef:
+    name: default

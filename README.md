@@ -11,7 +11,7 @@ This provider has its own version numbers:
 
 | provider-bytebase | Terraform provider | Tested with Bytebase |
 |---|---|---|
-| v0.1.x | 3.26.0 | 3.26.0 |
+| v0.1.x | 3.26.0 | 3.26.0, 3.23 with [limits](#older-bytebase-versions) |
 
 A new Terraform provider version increases the minor version, and fixes of this
 provider increase the patch version. Breaking changes increase the minor version
@@ -85,8 +85,13 @@ others default to `metadata.name`.
 - **`Workspace`** deletion does nothing in Bytebase.
 - **`Setting`** deletion resets the setting, except for `AI` and `EXPORT`, which
   are kept. Deleting the `ENVIRONMENT` setting removes **all** environments.
-  Resetting `WORKSPACE_PROFILE` fails without an Enterprise licence. Leave
+  Resetting `WORKSPACE_PROFILE` fails without an Enterprise licence, and keeps
+  `watermark` and `passwordRestriction` as they are. Leave
   `Delete` out of `spec.managementPolicies` to keep a setting.
+- **`APP_IM`** credentials are checked by Bytebase when they are set, so the
+  setting fails with placeholder values.
+- **`DatabaseGroup`** can stay behind in the archived project if it is deleted
+  at the same time as its project. Delete the group first.
 - **Environments** are stored in a single Bytebase setting without version
   checks. The provider changes them one at a time, but changes made elsewhere at
   the same moment can get lost. Do not manage them with both `Environment` and
@@ -99,6 +104,22 @@ others default to `metadata.name`.
   is only sent together with another change of the resource.
 - **`--debug` logs secrets.** With this flag, Upjet logs the full difference of a
   resource, including passwords. Do not use it in production.
+
+### Older Bytebase versions
+
+Use the Bytebase version from the [version table](#versions) where possible. A
+server can ignore fields it does not know without returning an error. These
+limits are known for Bytebase 3.23:
+
+- **Masking rules with `algorithm` do not mask.** The server stores the rule
+  without its mask. The `Policy` then has `Synced=False` and the message
+  `DATA IS NOT MASKED`, but can still be `Ready`. Provider v0.1.0 reports it as
+  synced instead. Use `semanticType` in `globalMaskingPolicy.rules`.
+- `sha256Mask` is not supported in semantic types either, and is reported in the
+  same way.
+- The `EXPORT` setting does not exist and is rejected.
+- Approval rules with the source `REQUEST_ROLE` use `request.role` in their
+  condition. `resource.role` is rejected.
 
 ## Developing
 

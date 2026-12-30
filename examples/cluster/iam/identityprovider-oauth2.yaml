@@ -1,0 +1,35 @@
+apiVersion: iam.bytebase.crossplane.io/v1alpha1
+kind: IdentityProvider
+metadata:
+  name: example-oauth2
+spec:
+  forProvider:
+    title: GitHub
+    domain: github.com
+    type: OAUTH2
+    oauth2Config:
+      authUrl: https://github.com/login/oauth/authorize
+      tokenUrl: https://github.com/login/oauth/access_token
+      userInfoUrl: https://api.github.com/user
+      clientId: example
+      clientSecretSecretRef:
+        name: example-oauth2
+        namespace: crossplane-system
+        key: clientSecret
+      scopes:
+        - user
+      authStyle: IN_PARAMS
+      fieldMapping:
+        identifier: email
+        displayName: name
+  providerConfigRef:
+    name: default
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: example-oauth2
+  namespace: crossplane-system
+type: Opaque
+stringData:
+  clientSecret: example-secret

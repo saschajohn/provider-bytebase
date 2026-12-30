@@ -1,0 +1,26 @@
+apiVersion: workspace.bytebase.m.crossplane.io/v1alpha1
+kind: Setting
+metadata:
+  name: approval-flow
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: settings/WORKSPACE_APPROVAL
+    approvalFlow:
+      - rules:
+          # The first matching rule applies.
+          - source: CHANGE_DATABASE
+            condition: resource.environment_id == "example-ns" && statement.affected_rows >= 100
+            flow:
+              - title: Project owner, then DBA
+                roles:
+                  - roles/projectOwner
+                  - roles/workspaceDBA
+          - condition: "true"
+            flow:
+              - title: Fallback
+                roles:
+                  - roles/workspaceDBA
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default
