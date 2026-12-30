@@ -6,6 +6,7 @@ import (
 
 	"github.com/bytebase/terraform-provider-bytebase/provider"
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
+	"github.com/crossplane/upjet/v2/pkg/types/name"
 
 	"github.com/crossplane-contrib/provider-bytebase/config/environment"
 	"github.com/crossplane-contrib/provider-bytebase/config/iam"
@@ -25,6 +26,13 @@ var providerSchema string
 
 //go:embed provider-metadata.yaml
 var providerMetadata string
+
+func init() {
+	// Upjet derives the names of Secret references twice. With the acronym CA,
+	// ssl_ca became sslcaSecretRef in the CRD, but sslCaSecretRef at runtime, so
+	// that the reference was ignored.
+	name.AddAcronym("ca", "Ca")
+}
 
 // GetProvider returns the configuration of the cluster-scoped resources.
 func GetProvider() *ujconfig.Provider {

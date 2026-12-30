@@ -15,6 +15,7 @@ func Configure(p *config.Provider) {
 		r.ShortGroup = shortGroup
 		r.References["environment"] = common.ReferenceTo("bytebase_environment")
 		r.References["parent"] = common.ReferenceTo("bytebase_project")
+		r.TerraformResource.UpdateContext = withDataSourceClient(r.TerraformResource.UpdateContext)
 	})
 	p.AddResourceConfigurator("bytebase_database", func(r *config.Resource) {
 		r.ShortGroup = shortGroup
