@@ -94,9 +94,17 @@ others default to `metadata.name`.
 - **Licences.** `Role`, `Group`, `IdentityProvider`, `DatabaseGroup` and some
   policies and settings need a Bytebase Enterprise licence. The error is shown in
   the conditions of the resource.
-- **Secret rotation.** A changed user password is applied. Bytebase never returns
-  the secrets of an `IdentityProvider` or `Setting`, so a changed secret of these
-  is only sent together with another change of the resource.
+- **`Instance`** reads passwords, certificates and keys from Secrets, but not the
+  host, port, user name or database. It is `Ready` even if Bytebase cannot
+  connect to the database. See `instance-cnpg.yaml` in the examples for
+  CloudNativePG.
+- **Secret rotation.** A changed password of a user or an instance is applied at
+  the next poll. A change made while the provider is not running is not noticed.
+  To send the password of an instance again, change another field, such as its
+  title. For a user, change the password once more.
+  Bytebase never returns the secrets of an `IdentityProvider` or `Setting`, so a
+  changed secret of these is only sent together with another change of the
+  resource.
 - **`--debug` logs secrets.** With this flag, Upjet logs the full difference of a
   resource, including passwords. Do not use it in production.
 

@@ -1,0 +1,32 @@
+# Connects Bytebase to the CloudNativePG cluster my-cluster in the namespace my-app.
+apiVersion: instance.bytebase.crossplane.io/v1alpha1
+kind: Instance
+metadata:
+  name: my-cluster
+spec:
+  forProvider:
+    title: my-cluster
+    engine: POSTGRES
+    environmentRef:
+      name: example
+    dataSources:
+      - id: admin
+        type: ADMIN
+        host: my-cluster-rw.my-app.svc
+        port: "5432"
+        # The owner of the application database. It cannot connect to the
+        # database postgres, which Bytebase uses by default.
+        username: app
+        database: app
+        passwordSecretRef:
+          name: my-cluster-app
+          namespace: my-app
+          key: password
+        useSsl: true
+        verifyTlsCertificate: true
+        sslCaSecretRef:
+          name: my-cluster-ca
+          namespace: my-app
+          key: ca.crt
+  providerConfigRef:
+    name: default
