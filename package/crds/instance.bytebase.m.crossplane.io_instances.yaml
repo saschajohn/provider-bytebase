@@ -289,6 +289,19 @@ spec:
                                 url:
                                   description: The Vault URL.
                                   type: string
+                                vaultSslCaSecretRef:
+                                  description: The inline PEM CA certificate for verifying
+                                    the Vault server.
+                                  properties:
+                                    key:
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  type: object
                                 vaultSslCertSecretRef:
                                   description: The inline PEM client certificate for
                                     mutual TLS authentication with Vault.
@@ -305,19 +318,6 @@ spec:
                                 vaultSslKeySecretRef:
                                   description: The inline PEM client private key for
                                     mutual TLS authentication with Vault.
-                                  properties:
-                                    key:
-                                      type: string
-                                    name:
-                                      description: Name of the secret.
-                                      type: string
-                                  required:
-                                  - key
-                                  - name
-                                  type: object
-                                vaultSslcaSecretRef:
-                                  description: The inline PEM CA certificate for verifying
-                                    the Vault server.
                                   properties:
                                     key:
                                       type: string
@@ -525,6 +525,19 @@ spec:
                           description: Absolute filesystem path to the CA certificate
                             on the Bytebase server. Mutually exclusive with ssl_ca.
                           type: string
+                        sslCaSecretRef:
+                          description: The inline PEM CA certificate. Mutually exclusive
+                            with ssl_ca_path.
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         sslCertPath:
                           description: Absolute filesystem path to the client certificate
                             on the Bytebase server. Mutually exclusive with ssl_cert.
@@ -549,19 +562,6 @@ spec:
                         sslKeySecretRef:
                           description: The inline PEM client private key. Mutually
                             exclusive with ssl_key_path.
-                          properties:
-                            key:
-                              type: string
-                            name:
-                              description: Name of the secret.
-                              type: string
-                          required:
-                          - key
-                          - name
-                          type: object
-                        sslcaSecretRef:
-                          description: The inline PEM CA certificate. Mutually exclusive
-                            with ssl_ca_path.
                           properties:
                             key:
                               type: string
@@ -1054,6 +1054,19 @@ spec:
                                 url:
                                   description: The Vault URL.
                                   type: string
+                                vaultSslCaSecretRef:
+                                  description: The inline PEM CA certificate for verifying
+                                    the Vault server.
+                                  properties:
+                                    key:
+                                      type: string
+                                    name:
+                                      description: Name of the secret.
+                                      type: string
+                                  required:
+                                  - key
+                                  - name
+                                  type: object
                                 vaultSslCertSecretRef:
                                   description: The inline PEM client certificate for
                                     mutual TLS authentication with Vault.
@@ -1070,19 +1083,6 @@ spec:
                                 vaultSslKeySecretRef:
                                   description: The inline PEM client private key for
                                     mutual TLS authentication with Vault.
-                                  properties:
-                                    key:
-                                      type: string
-                                    name:
-                                      description: Name of the secret.
-                                      type: string
-                                  required:
-                                  - key
-                                  - name
-                                  type: object
-                                vaultSslcaSecretRef:
-                                  description: The inline PEM CA certificate for verifying
-                                    the Vault server.
                                   properties:
                                     key:
                                       type: string
@@ -1294,6 +1294,19 @@ spec:
                           description: Absolute filesystem path to the CA certificate
                             on the Bytebase server. Mutually exclusive with ssl_ca.
                           type: string
+                        sslCaSecretRef:
+                          description: The inline PEM CA certificate. Mutually exclusive
+                            with ssl_ca_path.
+                          properties:
+                            key:
+                              type: string
+                            name:
+                              description: Name of the secret.
+                              type: string
+                          required:
+                          - key
+                          - name
+                          type: object
                         sslCertPath:
                           description: Absolute filesystem path to the client certificate
                             on the Bytebase server. Mutually exclusive with ssl_cert.
@@ -1318,19 +1331,6 @@ spec:
                         sslKeySecretRef:
                           description: The inline PEM client private key. Mutually
                             exclusive with ssl_key_path.
-                          properties:
-                            key:
-                              type: string
-                            name:
-                              description: Name of the secret.
-                              type: string
-                          required:
-                          - key
-                          - name
-                          type: object
-                        sslcaSecretRef:
-                          description: The inline PEM CA certificate. Mutually exclusive
-                            with ssl_ca_path.
                           properties:
                             key:
                               type: string

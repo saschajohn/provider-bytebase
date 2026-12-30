@@ -992,18 +992,18 @@ func (in *DataSourcesObservation) DeepCopyInto(out *DataSourcesObservation) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.SSLCAPath != nil {
-		in, out := &in.SSLCAPath, &out.SSLCAPath
+	if in.SSLCaPath != nil {
+		in, out := &in.SSLCaPath, &out.SSLCaPath
 		*out = new(string)
 		**out = **in
 	}
-	if in.SSLCAPathSet != nil {
-		in, out := &in.SSLCAPathSet, &out.SSLCAPathSet
+	if in.SSLCaPathSet != nil {
+		in, out := &in.SSLCaPathSet, &out.SSLCaPathSet
 		*out = new(bool)
 		**out = **in
 	}
-	if in.SSLCASet != nil {
-		in, out := &in.SSLCASet, &out.SSLCASet
+	if in.SSLCaSet != nil {
+		in, out := &in.SSLCaSet, &out.SSLCaSet
 		*out = new(bool)
 		**out = **in
 	}
@@ -1749,8 +1749,8 @@ func (in *ExternalSecretVaultInitParameters) DeepCopyInto(out *ExternalSecretVau
 		*out = new(string)
 		**out = **in
 	}
-	if in.VaultSSLCASecretRef != nil {
-		in, out := &in.VaultSSLCASecretRef, &out.VaultSSLCASecretRef
+	if in.VaultSSLCaSecretRef != nil {
+		in, out := &in.VaultSSLCaSecretRef, &out.VaultSSLCaSecretRef
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
@@ -1869,8 +1869,8 @@ func (in *ExternalSecretVaultParameters) DeepCopyInto(out *ExternalSecretVaultPa
 		*out = new(string)
 		**out = **in
 	}
-	if in.VaultSSLCASecretRef != nil {
-		in, out := &in.VaultSSLCASecretRef, &out.VaultSSLCASecretRef
+	if in.VaultSSLCaSecretRef != nil {
+		in, out := &in.VaultSSLCaSecretRef, &out.VaultSSLCaSecretRef
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
@@ -2184,13 +2184,13 @@ func (in *InstanceDataSourcesInitParameters) DeepCopyInto(out *InstanceDataSourc
 		*out = new(string)
 		**out = **in
 	}
-	if in.SSLCAPath != nil {
-		in, out := &in.SSLCAPath, &out.SSLCAPath
+	if in.SSLCaPath != nil {
+		in, out := &in.SSLCaPath, &out.SSLCaPath
 		*out = new(string)
 		**out = **in
 	}
-	if in.SSLCASecretRef != nil {
-		in, out := &in.SSLCASecretRef, &out.SSLCASecretRef
+	if in.SSLCaSecretRef != nil {
+		in, out := &in.SSLCaSecretRef, &out.SSLCaSecretRef
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
@@ -2407,18 +2407,18 @@ func (in *InstanceDataSourcesObservation) DeepCopyInto(out *InstanceDataSourcesO
 		*out = new(string)
 		**out = **in
 	}
-	if in.SSLCAPath != nil {
-		in, out := &in.SSLCAPath, &out.SSLCAPath
+	if in.SSLCaPath != nil {
+		in, out := &in.SSLCaPath, &out.SSLCaPath
 		*out = new(string)
 		**out = **in
 	}
-	if in.SSLCAPathSet != nil {
-		in, out := &in.SSLCAPathSet, &out.SSLCAPathSet
+	if in.SSLCaPathSet != nil {
+		in, out := &in.SSLCaPathSet, &out.SSLCaPathSet
 		*out = new(bool)
 		**out = **in
 	}
-	if in.SSLCASet != nil {
-		in, out := &in.SSLCASet, &out.SSLCASet
+	if in.SSLCaSet != nil {
+		in, out := &in.SSLCaSet, &out.SSLCaSet
 		*out = new(bool)
 		**out = **in
 	}
@@ -2675,13 +2675,13 @@ func (in *InstanceDataSourcesParameters) DeepCopyInto(out *InstanceDataSourcesPa
 		*out = new(string)
 		**out = **in
 	}
-	if in.SSLCAPath != nil {
-		in, out := &in.SSLCAPath, &out.SSLCAPath
+	if in.SSLCaPath != nil {
+		in, out := &in.SSLCaPath, &out.SSLCaPath
 		*out = new(string)
 		**out = **in
 	}
-	if in.SSLCASecretRef != nil {
-		in, out := &in.SSLCASecretRef, &out.SSLCASecretRef
+	if in.SSLCaSecretRef != nil {
+		in, out := &in.SSLCaSecretRef, &out.SSLCaSecretRef
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}

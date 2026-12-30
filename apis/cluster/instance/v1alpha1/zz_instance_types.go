@@ -280,7 +280,7 @@ type ExternalSecretVaultInitParameters struct {
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 
 	// The inline PEM CA certificate for verifying the Vault server.
-	VaultSSLCASecretRef *v2.SecretKeySelector `json:"vaultSslcaSecretRef,omitempty" tf:"-"`
+	VaultSSLCaSecretRef *v2.SecretKeySelector `json:"vaultSslCaSecretRef,omitempty" tf:"-"`
 
 	// The inline PEM client certificate for mutual TLS authentication with Vault.
 	VaultSSLCertSecretRef *v2.SecretKeySelector `json:"vaultSslCertSecretRef,omitempty" tf:"-"`
@@ -349,7 +349,7 @@ type ExternalSecretVaultParameters struct {
 
 	// The inline PEM CA certificate for verifying the Vault server.
 	// +kubebuilder:validation:Optional
-	VaultSSLCASecretRef *v2.SecretKeySelector `json:"vaultSslcaSecretRef,omitempty" tf:"-"`
+	VaultSSLCaSecretRef *v2.SecretKeySelector `json:"vaultSslCaSecretRef,omitempty" tf:"-"`
 
 	// The inline PEM client certificate for mutual TLS authentication with Vault.
 	// +kubebuilder:validation:Optional
@@ -454,10 +454,10 @@ type InstanceDataSourcesInitParameters struct {
 	SSHUser *string `json:"sshUser,omitempty" tf:"ssh_user,omitempty"`
 
 	// Absolute filesystem path to the CA certificate on the Bytebase server. Mutually exclusive with ssl_ca.
-	SSLCAPath *string `json:"sslCaPath,omitempty" tf:"ssl_ca_path,omitempty"`
+	SSLCaPath *string `json:"sslCaPath,omitempty" tf:"ssl_ca_path,omitempty"`
 
 	// The inline PEM CA certificate. Mutually exclusive with ssl_ca_path.
-	SSLCASecretRef *v2.SecretKeySelector `json:"sslcaSecretRef,omitempty" tf:"-"`
+	SSLCaSecretRef *v2.SecretKeySelector `json:"sslCaSecretRef,omitempty" tf:"-"`
 
 	// Absolute filesystem path to the client certificate on the Bytebase server. Mutually exclusive with ssl_cert.
 	SSLCertPath *string `json:"sslCertPath,omitempty" tf:"ssl_cert_path,omitempty"`
@@ -575,13 +575,13 @@ type InstanceDataSourcesObservation struct {
 	SSHUser *string `json:"sshUser,omitempty" tf:"ssh_user,omitempty"`
 
 	// Absolute filesystem path to the CA certificate on the Bytebase server. Mutually exclusive with ssl_ca.
-	SSLCAPath *string `json:"sslCaPath,omitempty" tf:"ssl_ca_path,omitempty"`
+	SSLCaPath *string `json:"sslCaPath,omitempty" tf:"ssl_ca_path,omitempty"`
 
 	// Whether a CA certificate path has been configured.
-	SSLCAPathSet *bool `json:"sslCaPathSet,omitempty" tf:"ssl_ca_path_set,omitempty"`
+	SSLCaPathSet *bool `json:"sslCaPathSet,omitempty" tf:"ssl_ca_path_set,omitempty"`
 
 	// Whether an inline CA certificate has been configured.
-	SSLCASet *bool `json:"sslCaSet,omitempty" tf:"ssl_ca_set,omitempty"`
+	SSLCaSet *bool `json:"sslCaSet,omitempty" tf:"ssl_ca_set,omitempty"`
 
 	// Absolute filesystem path to the client certificate on the Bytebase server. Mutually exclusive with ssl_cert.
 	SSLCertPath *string `json:"sslCertPath,omitempty" tf:"ssl_cert_path,omitempty"`
@@ -754,11 +754,11 @@ type InstanceDataSourcesParameters struct {
 
 	// Absolute filesystem path to the CA certificate on the Bytebase server. Mutually exclusive with ssl_ca.
 	// +kubebuilder:validation:Optional
-	SSLCAPath *string `json:"sslCaPath,omitempty" tf:"ssl_ca_path,omitempty"`
+	SSLCaPath *string `json:"sslCaPath,omitempty" tf:"ssl_ca_path,omitempty"`
 
 	// The inline PEM CA certificate. Mutually exclusive with ssl_ca_path.
 	// +kubebuilder:validation:Optional
-	SSLCASecretRef *v2.SecretKeySelector `json:"sslcaSecretRef,omitempty" tf:"-"`
+	SSLCaSecretRef *v2.SecretKeySelector `json:"sslCaSecretRef,omitempty" tf:"-"`
 
 	// Absolute filesystem path to the client certificate on the Bytebase server. Mutually exclusive with ssl_cert.
 	// +kubebuilder:validation:Optional
