@@ -10,7 +10,7 @@ spec:
     enforce: true
     globalMaskingPolicy:
       rules:
-        # Bytebase 3.23 ignores algorithm without an error, which leaves the
+        # Bytebase 3.23 does not support algorithm, which leaves the
         # data unmasked. Use semanticType with that version.
         - id: mask-example
           title: Mask the example environment

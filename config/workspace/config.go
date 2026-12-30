@@ -18,5 +18,6 @@ func Configure(p *config.Provider) {
 	p.AddResourceConfigurator("bytebase_setting", func(r *config.Resource) {
 		r.ShortGroup = shortGroup
 		r.TerraformCustomDiff = common.IgnoreUnreadableDiff(common.MarkWriteOnlySensitive(r))
+		common.VerifyMasks(r.TerraformResource)
 	})
 }

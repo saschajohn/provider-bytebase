@@ -112,9 +112,11 @@ server can ignore fields it does not know without returning an error. These
 limits are known for Bytebase 3.23:
 
 - **Masking rules with `algorithm` do not mask.** The server stores the rule
-  without its mask, while the `Policy` is reported as synced and ready. The
-  provider also updates the policy continuously, several times a second. Use
-  `semanticType` in `globalMaskingPolicy.rules` instead.
+  without its mask. The `Policy` then has `Synced=False` and the message
+  `DATA IS NOT MASKED`, but can still be `Ready`. Provider v0.1.0 reports it as
+  synced instead. Use `semanticType` in `globalMaskingPolicy.rules`.
+- `sha256Mask` is not supported in semantic types either, and is reported in the
+  same way.
 - The `EXPORT` setting does not exist and is rejected.
 - Approval rules with the source `REQUEST_ROLE` use `request.role` in their
   condition. `resource.role` is rejected.
